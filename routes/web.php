@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\EventController;
+use App\Http\Controllers\Admin\RegistrationController;
 use App\Http\Controllers\Admin\ScannerLinkController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\PublicEventController;
@@ -39,6 +40,15 @@ Route::middleware('auth')->prefix('admin')->group(function (): void {
     Route::resource('events', EventController::class)
         ->except('show')
         ->names('admin.events');
+
+    Route::get('registrations', [RegistrationController::class, 'index'])
+        ->name('admin.registrations.index');
+    Route::get('registrations/{registration}/proof', [RegistrationController::class, 'proof'])
+        ->name('admin.registrations.proof');
+    Route::post('registrations/{registration}/approve', [RegistrationController::class, 'approve'])
+        ->name('admin.registrations.approve');
+    Route::post('registrations/{registration}/reject', [RegistrationController::class, 'reject'])
+        ->name('admin.registrations.reject');
 
     Route::get('scanner-links', [ScannerLinkController::class, 'index'])
         ->name('admin.scanner-links.index');
