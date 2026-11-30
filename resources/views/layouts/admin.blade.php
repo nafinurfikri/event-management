@@ -98,7 +98,7 @@
                         </a>
 
                         <a
-                            href="{{ url('/admin/reports') }}"
+                            href="{{ route('admin.reports.index') }}"
                             @class([
                                 'flex items-center gap-gutter-sm rounded px-3 py-2.5 font-label text-label-md transition-colors duration-state-change ease-state-change',
                                 'bg-primary-container text-on-primary-container' => request()->is('admin/reports*'),

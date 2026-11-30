@@ -53,4 +53,11 @@ class Registration extends Model
     {
         return $this->hasOne(CheckinLog::class)->latestOfMany('scanned_at');
     }
+
+    public function latestSuccessfulCheckInLog(): HasOne
+    {
+        return $this->hasOne(CheckinLog::class)
+            ->where('status', 'success')
+            ->latestOfMany('scanned_at');
+    }
 }

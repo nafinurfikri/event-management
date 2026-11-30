@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\ScannerLinkFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -34,5 +35,15 @@ class ScannerLink extends Model
     public function checkinLogs(): HasMany
     {
         return $this->hasMany(CheckinLog::class);
+    }
+
+    public function scopeUsable(Builder $query): Builder
+    {
+        return $query
+            ->where('is_active', true)
+            ->where(function (Builder $query): void {
+                $query->whereNull('expires_at')
+                    ->orWhere('expires_at', '>', now());
+            });
     }
 }
