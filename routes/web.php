@@ -3,11 +3,22 @@
 use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\Admin\ScannerLinkController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\PublicEventController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('public.welcome');
 })->name('home');
+
+Route::get('/e/{event:slug}', [PublicEventController::class, 'show'])
+    ->name('public.events.show');
+
+Route::post('/e/{event:slug}', [PublicEventController::class, 'store'])
+    ->middleware('throttle:registration')
+    ->name('public.events.store');
+
+Route::get('/e/{event:slug}/confirmation', [PublicEventController::class, 'confirmation'])
+    ->name('public.events.confirmation');
 
 Route::get('/login', [LoginController::class, 'create'])
     ->middleware('guest')

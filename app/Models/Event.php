@@ -55,6 +55,13 @@ class Event extends Model
         return $this->hasMany(Registration::class);
     }
 
+    public function activeRegistrations(): HasMany
+    {
+        return $this->hasMany(Registration::class)
+            ->whereIn('payment_status', ['pending', 'approved'])
+            ->where('status', '!=', 'cancelled');
+    }
+
     public function scannerLinks(): HasMany
     {
         return $this->hasMany(ScannerLink::class);
