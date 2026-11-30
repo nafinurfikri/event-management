@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\EventFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Event extends Model
+{
+    /** @use HasFactory<EventFactory> */
+    use HasFactory;
+
+    protected $fillable = [
+        'title',
+        'slug',
+        'description',
+        'location',
+        'event_date',
+        'quota',
+        'price',
+        'payment_instructions',
+        'is_active',
+    ];
+
+    protected $casts = [
+        'event_date' => 'datetime',
+        'quota' => 'integer',
+        'price' => 'integer',
+        'is_active' => 'boolean',
+    ];
+
+    public function registrations(): HasMany
+    {
+        return $this->hasMany(Registration::class);
+    }
+
+    public function scannerLinks(): HasMany
+    {
+        return $this->hasMany(ScannerLink::class);
+    }
+}
