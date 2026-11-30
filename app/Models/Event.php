@@ -6,6 +6,7 @@ use Database\Factories\EventFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 class Event extends Model
 {
@@ -30,6 +31,24 @@ class Event extends Model
         'price' => 'integer',
         'is_active' => 'boolean',
     ];
+
+    protected static function booted(): void
+    {
+        static::creating(function (self $event): void {
+            if (filled($event->slug)) {
+                return;
+            }
+
+            $base = Str::slug($event->title) ?: 'event';
+            $slug = $base;
+
+            while (static::query()->where('slug', $slug)->exists()) {
+                $slug = $base.'-'.Str::lower(Str::random(4));
+            }
+
+            $event->slug = $slug;
+        });
+    }
 
     public function registrations(): HasMany
     {

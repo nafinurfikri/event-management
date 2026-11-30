@@ -50,7 +50,7 @@
                         class="p-3 flex flex-col gap-1"
                     >
                         <a
-                            href="{{ url('/admin/events') }}"
+                            href="{{ route('admin.events.index') }}"
                             @class([
                                 'flex items-center gap-gutter-sm rounded px-3 py-2.5 font-label text-label-md transition-colors duration-state-change ease-state-change',
                                 'bg-primary-container text-on-primary-container' => request()->is('admin', 'admin/events*'),
@@ -83,7 +83,7 @@
                         </a>
 
                         <a
-                            href="{{ url('/admin/scanner-links') }}"
+                            href="{{ route('admin.scanner-links.index') }}"
                             @class([
                                 'flex items-center gap-gutter-sm rounded px-3 py-2.5 font-label text-label-md transition-colors duration-state-change ease-state-change',
                                 'bg-primary-container text-on-primary-container' => request()->is('admin/scanner-links*'),
@@ -161,7 +161,7 @@
                             </div>
                         </div>
 
-                        <form method="POST" action="{{ url('/logout') }}">
+                        <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button
                                 type="submit"
