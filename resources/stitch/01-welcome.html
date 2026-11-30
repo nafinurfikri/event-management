@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>EventHub — Sistem Registrasi &amp; Check-in Event</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <script id="tailwind-config">
+            /** @type {import('tailwindcss').Config} */
+            globalThis.tailwind = globalThis.tailwind || {};
+            globalThis.tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: "#4F46E5",
+                            "on-primary": "#FFFFFF",
+                            "primary-hover": "#4338CA",
+                            "primary-container": "#EEF2FF",
+                            "on-primary-container": "#312E81",
+                            background: "#F8FAFC",
+                            "on-background": "#0F172A",
+                            surface: "#FFFFFF",
+                            "on-surface": "#0F172A",
+                            "surface-subtle": "#F1F5F9",
+                            "on-surface-subtle": "#475569",
+                            "on-surface-muted": "#64748B",
+                            outline: "#CBD5E1",
+                            "outline-variant": "#E2E8F0",
+                            success: "#10B981",
+                            "on-success": "#002113",
+                            "success-container": "#ECFDF5",
+                            "on-success-container": "#065F46",
+                            warning: "#F59E0B",
+                            "on-warning": "#2A1700",
+                            "warning-container": "#FFFBEB",
+                            "on-warning-container": "#92400E",
+                            error: "#EF4444",
+                            "on-error": "#410004",
+                            "error-container": "#FEF2F2",
+                            "on-error-container": "#991B1B",
+                        },
+                        borderRadius: {
+                            sm: "4px",
+                            DEFAULT: "8px",
+                            md: "12px",
+                            lg: "16px",
+                            xl: "24px",
+                            full: "9999px",
+                        },
+                        spacing: {
+                            "gutter-xs": "4px",
+                            "gutter-sm": "8px",
+                            "gutter-md": "16px",
+                            "gutter-lg": "24px",
+                            "gutter-xl": "32px",
+                            section: "48px",
+                            "page-margin": "24px",
+                        },
+                        fontFamily: {
+                            headline: ['"Inter"', "sans-serif"],
+                            title: ['"Inter"', "sans-serif"],
+                            body: ['"Inter"', "sans-serif"],
+                            label: ['"Inter"', "sans-serif"],
+                            mono: ['"JetBrains Mono"', "monospace"],
+                        },
+                        fontSize: {
+                            "headline-lg": [
+                                "28px",
+                                {
+                                    lineHeight: "36px",
+                                    letterSpacing: "-0.5px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "headline-lg-mobile": [
+                                "24px",
+                                {
+                                    lineHeight: "32px",
+                                    letterSpacing: "-0.25px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "headline-md": [
+                                "22px",
+                                {
+                                    lineHeight: "28px",
+                                    letterSpacing: "-0.25px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "headline-md-mobile": [
+                                "20px",
+                                {
+                                    lineHeight: "26px",
+                                    letterSpacing: "-0.2px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "title-lg": [
+                                "18px",
+                                {
+                                    lineHeight: "26px",
+                                    letterSpacing: "-0.15px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "title-md": [
+                                "16px",
+                                {
+                                    lineHeight: "24px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "body-lg": [
+                                "16px",
+                                {
+                                    lineHeight: "24px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "body-md": [
+                                "14px",
+                                {
+                                    lineHeight: "20px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "body-sm": [
+                                "13px",
+                                {
+                                    lineHeight: "18px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "label-lg": [
+                                "14px",
+                                {
+                                    lineHeight: "20px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "label-md": [
+                                "13px",
+                                {
+                                    lineHeight: "18px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "500",
+                                },
+                            ],
+                            "label-sm": [
+                                "12px",
+                                {
+                                    lineHeight: "16px",
+                                    letterSpacing: "0.1px",
+                                    fontWeight: "500",
+                                },
+                            ],
+                            "mono-md": [
+                                "15px",
+                                {
+                                    lineHeight: "22px",
+                                    letterSpacing: "0.2px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                        },
+                        transitionDuration: {
+                            "state-change": "150ms",
+                            "surface-enter": "200ms",
+                            "surface-exit": "150ms",
+                        },
+                        transitionDelay: {
+                            "state-change": "0ms",
+                            "surface-enter": "0ms",
+                            "surface-exit": "0ms",
+                        },
+                        transitionTimingFunction: {
+                            "state-change": "ease-out",
+                            "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+                            "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+                        },
+                    },
+                },
+            };
+            if (typeof module !== "undefined")
+                module.exports = globalThis.tailwind.config;
+        </script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+            rel="stylesheet"
+        />
+        <style>
+            .material-symbols-outlined,
+            .material-symbols-rounded,
+            .material-symbols-sharp,
+            .material-icons {
+                display: inline-block;
+                width: 1em;
+                height: 1em;
+                line-height: 1 !important;
+                box-sizing: content-box;
+                overflow: hidden;
+                white-space: nowrap;
+                direction: ltr;
+                vertical-align: middle;
+            }
+        </style>
+    </head>
+    <body class="bg-background text-on-background antialiased">
+        <div
+            class="min-h-[1024px] flex flex-col bg-background"
+            data-stitch-vh="min-h-[1024px]===min-h-screen"
+        >
+            <!-- Centered Welcome Card -->
+            <main
+                class="flex-1 flex flex-col items-center justify-center px-gutter-lg py-gutter-xl"
+            >
+                <section
+                    aria-label="Informasi Portal Registrasi"
+                    class="w-full max-w-[540px] rounded-xl border border-outline-variant bg-surface p-gutter-xl shadow-sm flex flex-col items-center text-center gap-gutter-md"
+                >
+                    <div
+                        class="flex h-16 w-16 items-center justify-center rounded-full bg-primary-container border border-primary/20 text-primary"
+                    >
+                        <span
+                            class="material-symbols-outlined text-[32px]"
+                            aria-hidden="true"
+                            >confirmation_number</span
+                        >
+                    </div>
+
+                    <div class="flex flex-col gap-gutter-sm">
+                        <h1
+                            class="font-headline text-headline-lg text-on-surface"
+                            data-design-text-token="headline-lg"
+                        >
+                            Sistem Registrasi &amp; Check-in Event
+                        </h1>
+                        <p
+                            class="font-body text-body-md text-on-surface-subtle"
+                            data-design-text-token="body-md"
+                        >
+                            Silakan gunakan tautan registrasi khusus (<code
+                                class="rounded border border-outline-variant bg-surface-subtle px-1.5 py-0.5 font-mono text-mono-md text-on-surface"
+                                data-design-text-token="mono-md"
+                                >/e/nama-event</code
+                            >) yang dibagikan oleh panitia penyelenggara untuk
+                            mendaftar acara.
+                        </p>
+                    </div>
+                </section>
+
+                <footer class="mt-gutter-md text-center">
+                    <p
+                        class="font-body text-body-sm text-on-surface-muted"
+                        data-design-text-token="body-sm"
+                    >
+                        © 2026 EventHub · Sistem Registrasi &amp; Verifikasi QR
+                        Code Acara
+                    </p>
+                </footer>
+            </main>
+        </div>
+    </body>
+</html>

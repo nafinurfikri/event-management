@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Laporan Kehadiran — Event Check-in Admin</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <script id="tailwind-config">
+            /** @type {import('tailwindcss').Config} */
+            globalThis.tailwind = globalThis.tailwind || {};
+            globalThis.tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: "#4F46E5",
+                            "on-primary": "#FFFFFF",
+                            "primary-hover": "#4338CA",
+                            "primary-container": "#EEF2FF",
+                            "on-primary-container": "#312E81",
+                            background: "#F8FAFC",
+                            "on-background": "#0F172A",
+                            surface: "#FFFFFF",
+                            "on-surface": "#0F172A",
+                            "surface-subtle": "#F1F5F9",
+                            "on-surface-subtle": "#475569",
+                            "on-surface-muted": "#64748B",
+                            outline: "#CBD5E1",
+                            "outline-variant": "#E2E8F0",
+                            success: "#10B981",
+                            "on-success": "#002113",
+                            "success-container": "#ECFDF5",
+                            "on-success-container": "#065F46",
+                            warning: "#F59E0B",
+                            "on-warning": "#2A1700",
+                            "warning-container": "#FFFBEB",
+                            "on-warning-container": "#92400E",
+                            error: "#EF4444",
+                            "on-error": "#410004",
+                            "error-container": "#FEF2F2",
+                            "on-error-container": "#991B1B",
+                        },
+                        borderRadius: {
+                            sm: "4px",
+                            DEFAULT: "8px",
+                            md: "12px",
+                            lg: "16px",
+                            xl: "24px",
+                            full: "9999px",
+                        },
+                        spacing: {
+                            "gutter-xs": "4px",
+                            "gutter-sm": "8px",
+                            "gutter-md": "16px",
+                            "gutter-lg": "24px",
+                            "gutter-xl": "32px",
+                            section: "48px",
+                            "page-margin": "24px",
+                        },
+                        fontFamily: {
+                            headline: ['"Inter"', "sans-serif"],
+                            title: ['"Inter"', "sans-serif"],
+                            body: ['"Inter"', "sans-serif"],
+                            label: ['"Inter"', "sans-serif"],
+                            mono: ['"JetBrains Mono"', "monospace"],
+                        },
+                        fontSize: {
+                            "headline-lg": [
+                                "28px",
+                                {
+                                    lineHeight: "36px",
+                                    letterSpacing: "-0.5px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "headline-lg-mobile": [
+                                "24px",
+                                {
+                                    lineHeight: "32px",
+                                    letterSpacing: "-0.25px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "headline-md": [
+                                "22px",
+                                {
+                                    lineHeight: "28px",
+                                    letterSpacing: "-0.25px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "headline-md-mobile": [
+                                "20px",
+                                {
+                                    lineHeight: "26px",
+                                    letterSpacing: "-0.2px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "title-lg": [
+                                "18px",
+                                {
+                                    lineHeight: "26px",
+                                    letterSpacing: "-0.15px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "title-md": [
+                                "16px",
+                                {
+                                    lineHeight: "24px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "body-lg": [
+                                "16px",
+                                {
+                                    lineHeight: "24px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "body-md": [
+                                "14px",
+                                {
+                                    lineHeight: "20px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "body-sm": [
+                                "13px",
+                                {
+                                    lineHeight: "18px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "label-lg": [
+                                "14px",
+                                {
+                                    lineHeight: "20px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "label-md": [
+                                "13px",
+                                {
+                                    lineHeight: "18px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "500",
+                                },
+                            ],
+                            "label-sm": [
+                                "12px",
+                                {
+                                    lineHeight: "16px",
+                                    letterSpacing: "0.1px",
+                                    fontWeight: "500",
+                                },
+                            ],
+                            "mono-md": [
+                                "15px",
+                                {
+                                    lineHeight: "22px",
+                                    letterSpacing: "0.2px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                        },
+                        transitionDuration: {
+                            "state-change": "150ms",
+                            "surface-enter": "200ms",
+                            "surface-exit": "150ms",
+                        },
+                        transitionDelay: {
+                            "state-change": "0ms",
+                            "surface-enter": "0ms",
+                            "surface-exit": "0ms",
+                        },
+                        transitionTimingFunction: {
+                            "state-change": "ease-out",
+                            "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+                            "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+                        },
+                    },
+                },
+            };
+            if (typeof module !== "undefined")
+                module.exports = globalThis.tailwind.config;
+        </script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+            rel="stylesheet"
+        />
+        <style>
+            .material-symbols-outlined,
+            .material-symbols-rounded,
+            .material-symbols-sharp,
+            .material-icons {
+                display: inline-block;
+                width: 1em;
+                height: 1em;
+                line-height: 1 !important;
+                box-sizing: content-box;
+                overflow: hidden;
+                white-space: nowrap;
+                direction: ltr;
+                vertical-align: middle;
+            }
+        </style>
+    </head>
+    <body class="bg-background text-on-background antialiased">
+        <div
+            class="min-h-[1024px] flex bg-background"
+            data-stitch-vh="min-h-[1024px]===min-h-screen"
+        >
+            <!-- Fixed Left Sidebar (Shell Parity) -->
+            <aside
+                class="w-56 shrink-0 min-h-[1024px] border-r border-outline-variant bg-surface flex flex-col justify-between"
+                data-stitch-vh="min-h-[1024px]===min-h-screen"
+            >
+                <div class="flex flex-col">
+                    <div
+                        class="h-16 px-gutter-md border-b border-outline-variant flex items-center gap-gutter-sm"
+                    >
+                        <div
+                            class="flex h-9 w-9 items-center justify-center rounded bg-primary text-on-primary shrink-0"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px]"
+                                aria-hidden="true"
+                                >qr_code_2</span
+                            >
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                            <span
+                                class="font-title text-title-md text-on-surface truncate"
+                                data-design-text-token="title-md"
+                                >EventHub</span
+                            >
+                            <span
+                                class="font-label text-label-sm text-on-surface-muted"
+                                data-design-text-token="label-sm"
+                                >Admin Panel</span
+                            >
+                        </div>
+                    </div>
+
+                    <nav
+                        aria-label="Navigasi Admin"
+                        class="p-3 flex flex-col gap-1"
+                    >
+                        <a
+                            href="../admin-event-management/AdminEventManagement.html"
+                            class="flex items-center gap-gutter-sm rounded px-3 py-2.5 text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change font-label text-label-md"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px] shrink-0"
+                                aria-hidden="true"
+                                >event</span
+                            >
+                            <span data-design-text-token="label-md"
+                                >Dashboard Event</span
+                            >
+                        </a>
+
+                        <a
+                            href="../admin-payment-verification/AdminPaymentVerification.html"
+                            class="flex items-center gap-gutter-sm rounded px-3 py-2.5 text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change font-label text-label-md"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px] shrink-0"
+                                aria-hidden="true"
+                                >receipt_long</span
+                            >
+                            <span
+                                class="truncate"
+                                data-design-text-token="label-md"
+                                >Verifikasi Pembayaran</span
+                            >
+                        </a>
+
+                        <a
+                            href="../admin-scanner-links/AdminScannerLinks.html"
+                            class="flex items-center gap-gutter-sm rounded px-3 py-2.5 text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change font-label text-label-md"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px] shrink-0"
+                                aria-hidden="true"
+                                >qr_code_scanner</span
+                            >
+                            <span data-design-text-token="label-md"
+                                >Link Scanner</span
+                            >
+                        </a>
+
+                        <a
+                            href="#"
+                            aria-current="page"
+                            class="flex items-center gap-gutter-sm rounded bg-primary-container px-3 py-2.5 text-on-primary-container font-label text-label-md"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px] text-primary shrink-0"
+                                aria-hidden="true"
+                                >bar_chart</span
+                            >
+                            <span
+                                class="truncate"
+                                data-design-text-token="label-md"
+                                >Laporan Kehadiran</span
+                            >
+                        </a>
+                    </nav>
+                </div>
+
+                <div class="p-3 border-t border-outline-variant">
+                    <div
+                        class="rounded-md bg-surface-subtle border border-outline-variant p-gutter-sm flex items-center gap-gutter-sm"
+                    >
+                        <span
+                            class="material-symbols-outlined text-[18px] text-primary shrink-0"
+                            aria-hidden="true"
+                            >verified_user</span
+                        >
+                        <span
+                            class="font-body text-body-sm text-on-surface-subtle"
+                            data-design-text-token="body-sm"
+                            >Admin Aktif</span
+                        >
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Column -->
+            <div class="flex-1 min-w-0 flex flex-col">
+                <!-- Top Header Bar (Shell Parity) -->
+                <header
+                    class="h-16 border-b border-outline-variant bg-surface px-gutter-lg flex items-center justify-between gap-gutter-md"
+                >
+                    <div class="flex items-center gap-gutter-sm">
+                        <span
+                            class="font-body text-body-md text-on-surface-muted"
+                            data-design-text-token="body-md"
+                            >Panel Kontrol Penyelenggara</span
+                        >
+                    </div>
+
+                    <div class="flex items-center gap-gutter-md">
+                        <div class="flex items-center gap-gutter-sm">
+                            <div
+                                class="flex h-9 w-9 items-center justify-center rounded-full bg-primary-container text-on-primary-container font-label text-label-md"
+                                data-design-text-token="label-md"
+                            >
+                                RA
+                            </div>
+                            <div class="flex flex-col">
+                                <span
+                                    class="font-label text-label-md text-on-surface"
+                                    data-design-text-token="label-md"
+                                    >Raka Pratama</span
+                                >
+                                <span
+                                    class="font-body text-body-sm text-on-surface-muted"
+                                    data-design-text-token="body-sm"
+                                    >admin@eventhub.id</span
+                                >
+                            </div>
+                        </div>
+
+                        <a
+                            href="../admin-login/AdminLogin.html"
+                            class="inline-flex items-center gap-1.5 rounded border border-outline-variant bg-surface px-3 py-1.5 font-label text-label-md text-on-surface-subtle transition-colors duration-state-change ease-state-change hover:bg-surface-subtle hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[18px]"
+                                aria-hidden="true"
+                                >logout</span
+                            >
+                            <span data-design-text-token="label-md"
+                                >Logout</span
+                            >
+                        </a>
+                    </div>
+                </header>
+
+                <!-- Main Content -->
+                <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+                    <!-- Page Heading -->
+                    <div class="flex flex-col gap-1">
+                        <h1
+                            class="font-headline text-headline-lg text-on-surface"
+                            data-design-text-token="headline-lg"
+                        >
+                            Monitoring &amp; Laporan Kehadiran
+                        </h1>
+                        <p
+                            class="font-body text-body-md text-on-surface-muted"
+                            data-design-text-token="body-md"
+                        >
+                            Indonesia SaaS &amp; Product Summit 2026 · Pantau
+                            statistik check-in real-time dan unduh rekap
+                            peserta.
+                        </p>
+                    </div>
+
+                    <!-- Top Summary Metrics: 4 Stat Cards + Wide Progress Bar -->
+                    <section
+                        aria-label="Statistik Kehadiran"
+                        class="flex flex-col gap-gutter-md"
+                    >
+                        <div
+                            class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch"
+                        >
+                            <article
+                                class="h-full rounded-lg border border-outline-variant bg-surface p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm"
+                            >
+                                <div
+                                    class="flex items-center justify-between gap-2"
+                                >
+                                    <span
+                                        class="font-label text-label-sm text-on-surface-muted"
+                                        data-design-text-token="label-sm"
+                                        >Approved Peserta</span
+                                    >
+                                    <span
+                                        class="material-symbols-outlined text-[20px] text-primary"
+                                        aria-hidden="true"
+                                        >verified</span
+                                    >
+                                </div>
+                                <div class="flex items-baseline gap-2">
+                                    <span
+                                        class="font-headline text-headline-lg text-on-surface tabular-nums"
+                                        data-design-text-token="headline-lg"
+                                        >180</span
+                                    >
+                                    <span
+                                        class="font-body text-body-sm text-on-surface-muted"
+                                        data-design-text-token="body-sm"
+                                        >tiket aktif</span
+                                    >
+                                </div>
+                            </article>
+
+                            <article
+                                class="h-full rounded-lg border border-outline-variant bg-surface p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm"
+                            >
+                                <div
+                                    class="flex items-center justify-between gap-2"
+                                >
+                                    <span
+                                        class="font-label text-label-sm text-on-surface-muted"
+                                        data-design-text-token="label-sm"
+                                        >Sudah Check-in</span
+                                    >
+                                    <span
+                                        class="material-symbols-outlined text-[20px] text-success"
+                                        aria-hidden="true"
+                                        >how_to_reg</span
+                                    >
+                                </div>
+                                <div class="flex items-baseline gap-2">
+                                    <span
+                                        class="font-headline text-headline-lg text-on-success-container tabular-nums"
+                                        data-design-text-token="headline-lg"
+                                        >142</span
+                                    >
+                                    <span
+                                        class="font-body text-body-sm text-on-surface-muted"
+                                        data-design-text-token="body-sm"
+                                        >peserta hadir</span
+                                    >
+                                </div>
+                            </article>
+
+                            <article
+                                class="h-full rounded-lg border border-outline-variant bg-surface p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm"
+                            >
+                                <div
+                                    class="flex items-center justify-between gap-2"
+                                >
+                                    <span
+                                        class="font-label text-label-sm text-on-surface-muted"
+                                        data-design-text-token="label-sm"
+                                        >Belum Hadir</span
+                                    >
+                                    <span
+                                        class="material-symbols-outlined text-[20px] text-on-surface-subtle"
+                                        aria-hidden="true"
+                                        >person_off</span
+                                    >
+                                </div>
+                                <div class="flex items-baseline gap-2">
+                                    <span
+                                        class="font-headline text-headline-lg text-on-surface tabular-nums"
+                                        data-design-text-token="headline-lg"
+                                        >38</span
+                                    >
+                                    <span
+                                        class="font-body text-body-sm text-on-surface-muted"
+                                        data-design-text-token="body-sm"
+                                        >belum scan</span
+                                    >
+                                </div>
+                            </article>
+
+                            <article
+                                class="h-full rounded-lg border border-outline-variant bg-surface p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm"
+                            >
+                                <div
+                                    class="flex items-center justify-between gap-2"
+                                >
+                                    <span
+                                        class="font-label text-label-sm text-on-surface-muted"
+                                        data-design-text-token="label-sm"
+                                        >Menunggu Verifikasi</span
+                                    >
+                                    <span
+                                        class="material-symbols-outlined text-[20px] text-warning"
+                                        aria-hidden="true"
+                                        >schedule</span
+                                    >
+                                </div>
+                                <div class="flex items-baseline gap-2">
+                                    <span
+                                        class="font-headline text-headline-lg text-on-warning-container tabular-nums"
+                                        data-design-text-token="headline-lg"
+                                        >12</span
+                                    >
+                                    <span
+                                        class="font-body text-body-sm text-on-surface-muted"
+                                        data-design-text-token="body-sm"
+                                        >pending bayar</span
+                                    >
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Wide Horizontal Check-in Percentage Progress Bar -->
+                        <div
+                            class="rounded-lg border border-outline-variant bg-surface p-gutter-md shadow-sm flex flex-col gap-2"
+                        >
+                            <div
+                                class="flex items-center justify-between gap-gutter-sm"
+                            >
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="font-label text-label-md text-on-surface"
+                                        data-design-text-token="label-md"
+                                        >Tingkat Kehadiran Peserta</span
+                                    >
+                                    <span
+                                        class="inline-flex items-center rounded-full border border-success/30 bg-success-container px-2.5 py-0.5 font-label text-label-sm text-on-success-container tabular-nums"
+                                        data-design-text-token="label-sm"
+                                    >
+                                        78.9% Hadir
+                                    </span>
+                                </div>
+                                <span
+                                    class="font-body text-body-sm text-on-surface-muted tabular-nums"
+                                    data-design-text-token="body-sm"
+                                >
+                                    142 / 180 Approved Peserta
+                                </span>
+                            </div>
+                            <div
+                                class="h-3 w-full rounded-full bg-surface-subtle overflow-hidden border border-outline-variant"
+                            >
+                                <div
+                                    class="h-full rounded-full bg-success"
+                                    style="width: 78.9%"
+                                ></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Report Table Card -->
+                    <section
+                        aria-label="Tabel Laporan Kehadiran"
+                        class="rounded-lg border border-outline-variant bg-surface shadow-sm overflow-hidden flex flex-col"
+                    >
+                        <!-- Card Header: Search + Filter Dropdown + Export Buttons -->
+                        <div
+                            class="p-gutter-md border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm"
+                        >
+                            <div
+                                class="flex flex-wrap items-center gap-gutter-sm"
+                            >
+                                <div class="relative w-64">
+                                    <span
+                                        class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                                        aria-hidden="true"
+                                        >search</span
+                                    >
+                                    <input
+                                        id="report-search"
+                                        type="search"
+                                        placeholder="Cari nama, email, kode tiket..."
+                                        aria-label="Cari peserta"
+                                        class="w-full rounded border border-outline-variant bg-surface pl-9 pr-3 py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                    />
+                                </div>
+
+                                <select
+                                    id="attendance-filter"
+                                    aria-label="Filter status kehadiran"
+                                    class="rounded border border-outline-variant bg-surface px-3 py-2 font-label text-label-sm text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                >
+                                    <option value="all">Semua</option>
+                                    <option value="checked-in">
+                                        Sudah Check-in
+                                    </option>
+                                    <option value="absent">Belum Hadir</option>
+                                    <option value="rejected">Rejected</option>
+                                </select>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    id="btn-export-xlsx"
+                                    class="inline-flex items-center gap-1.5 rounded border border-success/50 bg-success-container px-3 py-2 font-label text-label-sm text-on-success-container hover:bg-success/20 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                    data-design-text-token="label-sm"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-[16px]"
+                                        aria-hidden="true"
+                                        >table_view</span
+                                    >
+                                    Export Excel .xlsx
+                                </button>
+
+                                <button
+                                    type="button"
+                                    id="btn-export-csv"
+                                    class="inline-flex items-center gap-1.5 rounded border border-outline-variant bg-surface px-3 py-2 font-label text-label-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                    data-design-text-token="label-sm"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-[16px]"
+                                        aria-hidden="true"
+                                        >description</span
+                                    >
+                                    Export CSV
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Inline Export Notice (hidden by default) -->
+                        <div
+                            id="export-notice"
+                            class="hidden px-gutter-md py-2 bg-success-container border-b border-success/30 flex items-center justify-between gap-2"
+                        >
+                            <span
+                                id="export-notice-text"
+                                class="font-body text-body-sm text-on-success-container"
+                                data-design-text-token="body-sm"
+                            ></span>
+                            <button
+                                type="button"
+                                id="btn-close-notice"
+                                class="font-label text-label-sm text-on-success-container underline"
+                                data-design-text-token="label-sm"
+                            >
+                                Tutup
+                            </button>
+                        </div>
+
+                        <!-- 8-Column Data Table -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr
+                                        class="border-b border-outline-variant bg-surface-subtle"
+                                    >
+                                        <th
+                                            scope="col"
+                                            class="px-2.5 py-2.5 whitespace-nowrap font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Nama Peserta
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-2.5 py-2.5 whitespace-nowrap font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Email
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-2.5 py-2.5 whitespace-nowrap font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            No. HP
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-2.5 py-2.5 whitespace-nowrap font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Pembayaran
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-2.5 py-2.5 whitespace-nowrap font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Kode Tiket
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-2.5 py-2.5 whitespace-nowrap font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Kehadiran
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-2.5 py-2.5 whitespace-nowrap font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Waktu Scan
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-2.5 py-2.5 whitespace-nowrap font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Scanner/Pintu
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody
+                                    id="attendance-tbody"
+                                    class="divide-y divide-outline-variant bg-surface"
+                                >
+                                    <!-- Row 1: Checked-in -->
+                                    <tr
+                                        data-attendance="checked-in"
+                                        class="attendance-row hover:bg-surface-subtle/50"
+                                    >
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-label text-label-md text-on-surface"
+                                                data-design-text-token="label-md"
+                                                >Nafi Nur Fikri</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface-subtle"
+                                                data-design-text-token="body-sm"
+                                                >nafi.fikri@gmail.com</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface-subtle tabular-nums"
+                                                data-design-text-token="body-sm"
+                                                >0813-9012-4411</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="inline-flex items-center rounded-full border border-success/30 bg-success-container px-2 py-0.5 font-label text-label-sm text-on-success-container"
+                                                data-design-text-token="label-sm"
+                                                >Approved</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-mono text-mono-md text-on-surface tabular-nums"
+                                                data-design-text-token="mono-md"
+                                                >A8F9K2M10PQR</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="inline-flex items-center gap-1 rounded-full border border-success/30 bg-success-container px-2.5 py-0.5 font-label text-label-sm text-on-success-container"
+                                                data-design-text-token="label-sm"
+                                            >
+                                                <span
+                                                    class="h-1.5 w-1.5 rounded-full bg-success"
+                                                    aria-hidden="true"
+                                                ></span>
+                                                Checked-in
+                                            </span>
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface tabular-nums"
+                                                data-design-text-token="body-sm"
+                                                >08:45 WIB</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface-subtle"
+                                                data-design-text-token="body-sm"
+                                                >Gate A - Utama</span
+                                            >
+                                        </td>
+                                    </tr>
+
+                                    <!-- Row 2: Checked-in -->
+                                    <tr
+                                        data-attendance="checked-in"
+                                        class="attendance-row hover:bg-surface-subtle/50"
+                                    >
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-label text-label-md text-on-surface"
+                                                data-design-text-token="label-md"
+                                                >Tari Wulandari</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface-subtle"
+                                                data-design-text-token="body-sm"
+                                                >tari.wulan@outlook.com</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface-subtle tabular-nums"
+                                                data-design-text-token="body-sm"
+                                                >0812-7740-1120</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="inline-flex items-center rounded-full border border-success/30 bg-success-container px-2 py-0.5 font-label text-label-sm text-on-success-container"
+                                                data-design-text-token="label-sm"
+                                                >Approved</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-mono text-mono-md text-on-surface tabular-nums"
+                                                data-design-text-token="mono-md"
+                                                >K4M7P9Q2W1ZX</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="inline-flex items-center gap-1 rounded-full border border-success/30 bg-success-container px-2.5 py-0.5 font-label text-label-sm text-on-success-container"
+                                                data-design-text-token="label-sm"
+                                            >
+                                                <span
+                                                    class="h-1.5 w-1.5 rounded-full bg-success"
+                                                    aria-hidden="true"
+                                                ></span>
+                                                Checked-in
+                                            </span>
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface tabular-nums"
+                                                data-design-text-token="body-sm"
+                                                >08:52 WIB</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface-subtle"
+                                                data-design-text-token="body-sm"
+                                                >Gate B - VIP</span
+                                            >
+                                        </td>
+                                    </tr>
+
+                                    <!-- Row 3: Belum Hadir -->
+                                    <tr
+                                        data-attendance="absent"
+                                        class="attendance-row hover:bg-surface-subtle/50"
+                                    >
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-label text-label-md text-on-surface"
+                                                data-design-text-token="label-md"
+                                                >Alya Putri</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface-subtle"
+                                                data-design-text-token="body-sm"
+                                                >alya.putri@company.id</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface-subtle tabular-nums"
+                                                data-design-text-token="body-sm"
+                                                >0812-3456-7890</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="inline-flex items-center rounded-full border border-success/30 bg-success-container px-2 py-0.5 font-label text-label-sm text-on-success-container"
+                                                data-design-text-token="label-sm"
+                                                >Approved</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-mono text-mono-md text-on-surface tabular-nums"
+                                                data-design-text-token="mono-md"
+                                                >B3N8V5C2L9RT</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="inline-flex items-center gap-1 rounded-full border border-outline-variant bg-surface-subtle px-2.5 py-0.5 font-label text-label-sm text-on-surface-subtle"
+                                                data-design-text-token="label-sm"
+                                            >
+                                                <span
+                                                    class="h-1.5 w-1.5 rounded-full bg-on-surface-subtle"
+                                                    aria-hidden="true"
+                                                ></span>
+                                                Belum Hadir
+                                            </span>
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface-muted"
+                                                data-design-text-token="body-sm"
+                                                >-</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface-muted"
+                                                data-design-text-token="body-sm"
+                                                >-</span
+                                            >
+                                        </td>
+                                    </tr>
+
+                                    <!-- Row 4: Cancelled (Rejected) -->
+                                    <tr
+                                        data-attendance="rejected"
+                                        class="attendance-row hover:bg-surface-subtle/50"
+                                    >
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-label text-label-md text-on-surface"
+                                                data-design-text-token="label-md"
+                                                >Dimas Wijaya</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface-subtle"
+                                                data-design-text-token="body-sm"
+                                                >dimas.wijaya@yahoo.co.id</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface-subtle tabular-nums"
+                                                data-design-text-token="body-sm"
+                                                >0857-2231-9800</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="inline-flex items-center rounded-full border border-error/30 bg-error-container px-2 py-0.5 font-label text-label-sm text-on-error-container"
+                                                data-design-text-token="label-sm"
+                                                >Rejected</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-mono text-mono-md text-on-surface-muted"
+                                                data-design-text-token="mono-md"
+                                                >-</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="inline-flex items-center gap-1 rounded-full border border-error/30 bg-error-container px-2.5 py-0.5 font-label text-label-sm text-on-error-container"
+                                                data-design-text-token="label-sm"
+                                            >
+                                                <span
+                                                    class="h-1.5 w-1.5 rounded-full bg-error"
+                                                    aria-hidden="true"
+                                                ></span>
+                                                Cancelled
+                                            </span>
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface-muted"
+                                                data-design-text-token="body-sm"
+                                                >-</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface-muted"
+                                                data-design-text-token="body-sm"
+                                                >-</span
+                                            >
+                                        </td>
+                                    </tr>
+
+                                    <!-- Row 5: Checked-in -->
+                                    <tr
+                                        data-attendance="checked-in"
+                                        class="attendance-row hover:bg-surface-subtle/50"
+                                    >
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-label text-label-md text-on-surface"
+                                                data-design-text-token="label-md"
+                                                >Reza Pratama</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface-subtle"
+                                                data-design-text-token="body-sm"
+                                                >reza.p@startup.id</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface-subtle tabular-nums"
+                                                data-design-text-token="body-sm"
+                                                >0821-8890-3321</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="inline-flex items-center rounded-full border border-success/30 bg-success-container px-2 py-0.5 font-label text-label-sm text-on-success-container"
+                                                data-design-text-token="label-sm"
+                                                >Approved</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-mono text-mono-md text-on-surface tabular-nums"
+                                                data-design-text-token="mono-md"
+                                                >X9D4F2H7J1KM</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="inline-flex items-center gap-1 rounded-full border border-success/30 bg-success-container px-2.5 py-0.5 font-label text-label-sm text-on-success-container"
+                                                data-design-text-token="label-sm"
+                                            >
+                                                <span
+                                                    class="h-1.5 w-1.5 rounded-full bg-success"
+                                                    aria-hidden="true"
+                                                ></span>
+                                                Checked-in
+                                            </span>
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface tabular-nums"
+                                                data-design-text-token="body-sm"
+                                                >09:04 WIB</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-2.5 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface-subtle"
+                                                data-design-text-token="body-sm"
+                                                >Gate C - Reg. Ulang</span
+                                            >
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+
+        <script>
+            (function () {
+                const searchInput = document.getElementById("report-search");
+                const filterSelect =
+                    document.getElementById("attendance-filter");
+                const rows = Array.from(
+                    document.querySelectorAll(".attendance-row"),
+                );
+                const exportNotice = document.getElementById("export-notice");
+                const exportNoticeText =
+                    document.getElementById("export-notice-text");
+                const btnCloseNotice =
+                    document.getElementById("btn-close-notice");
+                const btnXlsx = document.getElementById("btn-export-xlsx");
+                const btnCsv = document.getElementById("btn-export-csv");
+
+                function applyFilters() {
+                    const q = (searchInput.value || "").trim().toLowerCase();
+                    const f = filterSelect.value;
+                    rows.forEach(function (row) {
+                        const status = row.getAttribute("data-attendance");
+                        const text = row.textContent.toLowerCase();
+                        const matchFilter = f === "all" || status === f;
+                        const matchSearch = !q || text.includes(q);
+                        row.classList.toggle(
+                            "hidden",
+                            !(matchFilter && matchSearch),
+                        );
+                    });
+                }
+
+                if (searchInput)
+                    searchInput.addEventListener("input", applyFilters);
+                if (filterSelect)
+                    filterSelect.addEventListener("change", applyFilters);
+
+                function showNotice(msg) {
+                    exportNoticeText.textContent = msg;
+                    exportNotice.classList.remove("hidden");
+                }
+
+                if (btnXlsx) {
+                    btnXlsx.addEventListener("click", function () {
+                        showNotice(
+                            "Rekap laporan kehadiran (.xlsx) siap diekspor dari server.",
+                        );
+                    });
+                }
+                if (btnCsv) {
+                    btnCsv.addEventListener("click", function () {
+                        showNotice(
+                            "Rekap laporan kehadiran (.csv) siap diekspor dari server.",
+                        );
+                    });
+                }
+                if (btnCloseNotice) {
+                    btnCloseNotice.addEventListener("click", function () {
+                        exportNotice.classList.add("hidden");
+                    });
+                }
+            })();
+        </script>
+    </body>
+</html>

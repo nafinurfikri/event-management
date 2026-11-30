@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Link Scanner — Event Check-in Admin</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <script id="tailwind-config">
+            /** @type {import('tailwindcss').Config} */
+            globalThis.tailwind = globalThis.tailwind || {};
+            globalThis.tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: "#4F46E5",
+                            "on-primary": "#FFFFFF",
+                            "primary-hover": "#4338CA",
+                            "primary-container": "#EEF2FF",
+                            "on-primary-container": "#312E81",
+                            background: "#F8FAFC",
+                            "on-background": "#0F172A",
+                            surface: "#FFFFFF",
+                            "on-surface": "#0F172A",
+                            "surface-subtle": "#F1F5F9",
+                            "on-surface-subtle": "#475569",
+                            "on-surface-muted": "#64748B",
+                            outline: "#CBD5E1",
+                            "outline-variant": "#E2E8F0",
+                            success: "#10B981",
+                            "on-success": "#002113",
+                            "success-container": "#ECFDF5",
+                            "on-success-container": "#065F46",
+                            warning: "#F59E0B",
+                            "on-warning": "#2A1700",
+                            "warning-container": "#FFFBEB",
+                            "on-warning-container": "#92400E",
+                            error: "#EF4444",
+                            "on-error": "#410004",
+                            "error-container": "#FEF2F2",
+                            "on-error-container": "#991B1B",
+                        },
+                        borderRadius: {
+                            sm: "4px",
+                            DEFAULT: "8px",
+                            md: "12px",
+                            lg: "16px",
+                            xl: "24px",
+                            full: "9999px",
+                        },
+                        spacing: {
+                            "gutter-xs": "4px",
+                            "gutter-sm": "8px",
+                            "gutter-md": "16px",
+                            "gutter-lg": "24px",
+                            "gutter-xl": "32px",
+                            section: "48px",
+                            "page-margin": "24px",
+                        },
+                        fontFamily: {
+                            headline: ['"Inter"', "sans-serif"],
+                            title: ['"Inter"', "sans-serif"],
+                            body: ['"Inter"', "sans-serif"],
+                            label: ['"Inter"', "sans-serif"],
+                            mono: ['"JetBrains Mono"', "monospace"],
+                        },
+                        fontSize: {
+                            "headline-lg": [
+                                "28px",
+                                {
+                                    lineHeight: "36px",
+                                    letterSpacing: "-0.5px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "headline-lg-mobile": [
+                                "24px",
+                                {
+                                    lineHeight: "32px",
+                                    letterSpacing: "-0.25px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "headline-md": [
+                                "22px",
+                                {
+                                    lineHeight: "28px",
+                                    letterSpacing: "-0.25px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "headline-md-mobile": [
+                                "20px",
+                                {
+                                    lineHeight: "26px",
+                                    letterSpacing: "-0.2px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "title-lg": [
+                                "18px",
+                                {
+                                    lineHeight: "26px",
+                                    letterSpacing: "-0.15px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "title-md": [
+                                "16px",
+                                {
+                                    lineHeight: "24px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "body-lg": [
+                                "16px",
+                                {
+                                    lineHeight: "24px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "body-md": [
+                                "14px",
+                                {
+                                    lineHeight: "20px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "body-sm": [
+                                "13px",
+                                {
+                                    lineHeight: "18px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "label-lg": [
+                                "14px",
+                                {
+                                    lineHeight: "20px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "label-md": [
+                                "13px",
+                                {
+                                    lineHeight: "18px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "500",
+                                },
+                            ],
+                            "label-sm": [
+                                "12px",
+                                {
+                                    lineHeight: "16px",
+                                    letterSpacing: "0.1px",
+                                    fontWeight: "500",
+                                },
+                            ],
+                            "mono-md": [
+                                "15px",
+                                {
+                                    lineHeight: "22px",
+                                    letterSpacing: "0.2px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                        },
+                        transitionDuration: {
+                            "state-change": "150ms",
+                            "surface-enter": "200ms",
+                            "surface-exit": "150ms",
+                        },
+                        transitionDelay: {
+                            "state-change": "0ms",
+                            "surface-enter": "0ms",
+                            "surface-exit": "0ms",
+                        },
+                        transitionTimingFunction: {
+                            "state-change": "ease-out",
+                            "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+                            "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+                        },
+                    },
+                },
+            };
+            if (typeof module !== "undefined")
+                module.exports = globalThis.tailwind.config;
+        </script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+            rel="stylesheet"
+        />
+        <style>
+            .material-symbols-outlined,
+            .material-symbols-rounded,
+            .material-symbols-sharp,
+            .material-icons {
+                display: inline-block;
+                width: 1em;
+                height: 1em;
+                line-height: 1 !important;
+                box-sizing: content-box;
+                overflow: hidden;
+                white-space: nowrap;
+                direction: ltr;
+                vertical-align: middle;
+            }
+        </style>
+    </head>
+    <body class="bg-background text-on-background antialiased">
+        <div
+            class="min-h-[1024px] flex bg-background"
+            data-stitch-vh="min-h-[1024px]===min-h-screen"
+        >
+            <!-- Fixed Left Sidebar (Shell Parity) -->
+            <aside
+                class="w-56 shrink-0 min-h-[1024px] border-r border-outline-variant bg-surface flex flex-col justify-between"
+                data-stitch-vh="min-h-[1024px]===min-h-screen"
+            >
+                <div class="flex flex-col">
+                    <div
+                        class="h-16 px-gutter-md border-b border-outline-variant flex items-center gap-gutter-sm"
+                    >
+                        <div
+                            class="flex h-9 w-9 items-center justify-center rounded bg-primary text-on-primary shrink-0"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px]"
+                                aria-hidden="true"
+                                >qr_code_2</span
+                            >
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                            <span
+                                class="font-title text-title-md text-on-surface truncate"
+                                data-design-text-token="title-md"
+                                >EventHub</span
+                            >
+                            <span
+                                class="font-label text-label-sm text-on-surface-muted"
+                                data-design-text-token="label-sm"
+                                >Admin Panel</span
+                            >
+                        </div>
+                    </div>
+
+                    <nav
+                        aria-label="Navigasi Admin"
+                        class="p-3 flex flex-col gap-1"
+                    >
+                        <a
+                            href="../admin-event-management/AdminEventManagement.html"
+                            class="flex items-center gap-gutter-sm rounded px-3 py-2.5 text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change font-label text-label-md"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px] shrink-0"
+                                aria-hidden="true"
+                                >event</span
+                            >
+                            <span data-design-text-token="label-md"
+                                >Dashboard Event</span
+                            >
+                        </a>
+
+                        <a
+                            href="../admin-payment-verification/AdminPaymentVerification.html"
+                            class="flex items-center gap-gutter-sm rounded px-3 py-2.5 text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change font-label text-label-md"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px] shrink-0"
+                                aria-hidden="true"
+                                >receipt_long</span
+                            >
+                            <span
+                                class="truncate"
+                                data-design-text-token="label-md"
+                                >Verifikasi Pembayaran</span
+                            >
+                        </a>
+
+                        <a
+                            href="#"
+                            aria-current="page"
+                            class="flex items-center gap-gutter-sm rounded bg-primary-container px-3 py-2.5 text-on-primary-container font-label text-label-md"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px] text-primary shrink-0"
+                                aria-hidden="true"
+                                >qr_code_scanner</span
+                            >
+                            <span data-design-text-token="label-md"
+                                >Link Scanner</span
+                            >
+                        </a>
+
+                        <a
+                            href="#"
+                            class="flex items-center gap-gutter-sm rounded px-3 py-2.5 text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change font-label text-label-md"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px] shrink-0"
+                                aria-hidden="true"
+                                >bar_chart</span
+                            >
+                            <span data-design-text-token="label-md"
+                                >Laporan Kehadiran</span
+                            >
+                        </a>
+                    </nav>
+                </div>
+
+                <div class="p-3 border-t border-outline-variant">
+                    <div
+                        class="rounded-md bg-surface-subtle border border-outline-variant p-gutter-sm flex items-center gap-gutter-sm"
+                    >
+                        <span
+                            class="material-symbols-outlined text-[18px] text-primary shrink-0"
+                            aria-hidden="true"
+                            >verified_user</span
+                        >
+                        <span
+                            class="font-body text-body-sm text-on-surface-subtle"
+                            data-design-text-token="body-sm"
+                            >Admin Aktif</span
+                        >
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Column -->
+            <div class="flex-1 min-w-0 flex flex-col">
+                <!-- Top Header Bar (Shell Parity) -->
+                <header
+                    class="h-16 border-b border-outline-variant bg-surface px-gutter-lg flex items-center justify-between gap-gutter-md"
+                >
+                    <div class="flex items-center gap-gutter-sm">
+                        <span
+                            class="font-body text-body-md text-on-surface-muted"
+                            data-design-text-token="body-md"
+                            >Panel Kontrol Penyelenggara</span
+                        >
+                    </div>
+
+                    <div class="flex items-center gap-gutter-md">
+                        <div class="flex items-center gap-gutter-sm">
+                            <div
+                                class="flex h-9 w-9 items-center justify-center rounded-full bg-primary-container text-on-primary-container font-label text-label-md"
+                                data-design-text-token="label-md"
+                            >
+                                RA
+                            </div>
+                            <div class="flex flex-col">
+                                <span
+                                    class="font-label text-label-md text-on-surface"
+                                    data-design-text-token="label-md"
+                                    >Raka Pratama</span
+                                >
+                                <span
+                                    class="font-body text-body-sm text-on-surface-muted"
+                                    data-design-text-token="body-sm"
+                                    >admin@eventhub.id</span
+                                >
+                            </div>
+                        </div>
+
+                        <a
+                            href="../admin-login/AdminLogin.html"
+                            class="inline-flex items-center gap-1.5 rounded border border-outline-variant bg-surface px-3 py-1.5 font-label text-label-md text-on-surface-subtle transition-colors duration-state-change ease-state-change hover:bg-surface-subtle hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[18px]"
+                                aria-hidden="true"
+                                >logout</span
+                            >
+                            <span data-design-text-token="label-md"
+                                >Logout</span
+                            >
+                        </a>
+                    </div>
+                </header>
+
+                <!-- Main Content -->
+                <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+                    <!-- Page Heading -->
+                    <div class="flex flex-col gap-1">
+                        <h1
+                            class="font-headline text-headline-lg text-on-surface"
+                            data-design-text-token="headline-lg"
+                        >
+                            Generator &amp; Manajemen Link Scanner
+                        </h1>
+                        <p
+                            class="font-body text-body-md text-on-surface-muted"
+                            data-design-text-token="body-md"
+                        >
+                            Indonesia SaaS &amp; Product Summit 2026 · Buat link
+                            akses scanner tanpa login untuk petugas di setiap
+                            pintu masuk.
+                        </p>
+                    </div>
+
+                    <!-- Top Generator Card -->
+                    <section
+                        aria-label="Buat Link Scanner Baru"
+                        class="rounded-lg border border-outline-variant bg-surface p-gutter-md shadow-sm"
+                    >
+                        <form
+                            id="scanner-generator-form"
+                            class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-end"
+                        >
+                            <div class="lg:col-span-5 flex flex-col gap-1.5">
+                                <label
+                                    for="gate-label-input"
+                                    class="font-label text-label-md text-on-surface"
+                                    data-design-text-token="label-md"
+                                >
+                                    Label Pintu / Petugas
+                                </label>
+                                <input
+                                    id="gate-label-input"
+                                    name="gate_label"
+                                    type="text"
+                                    required
+                                    placeholder="Contoh: Gate A - Pintu Utama"
+                                    class="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                />
+                            </div>
+
+                            <div class="lg:col-span-4 flex flex-col gap-1.5">
+                                <label
+                                    for="expires-at-input"
+                                    class="font-label text-label-md text-on-surface"
+                                    data-design-text-token="label-md"
+                                >
+                                    Masa Berlaku
+                                    <span
+                                        class="text-on-surface-muted font-body text-body-sm"
+                                        >(Opsional)</span
+                                    >
+                                </label>
+                                <input
+                                    id="expires-at-input"
+                                    name="expires_at"
+                                    type="datetime-local"
+                                    class="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                />
+                            </div>
+
+                            <div class="lg:col-span-3">
+                                <button
+                                    type="submit"
+                                    class="w-full inline-flex items-center justify-center gap-1.5 rounded bg-primary px-4 py-2.5 font-label text-label-md text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                    data-design-text-token="label-md"
+                                >
+                                    + Generate Link Scanner
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Scanner Links Table Card -->
+                    <section
+                        aria-label="Daftar Link Scanner"
+                        class="rounded-lg border border-outline-variant bg-surface shadow-sm overflow-hidden flex flex-col"
+                    >
+                        <div
+                            class="px-gutter-md py-gutter-sm border-b border-outline-variant flex items-center justify-between gap-gutter-sm"
+                        >
+                            <div class="flex items-center gap-gutter-sm">
+                                <h2
+                                    class="font-title text-title-md text-on-surface"
+                                    data-design-text-token="title-md"
+                                >
+                                    Daftar Link Scanner
+                                </h2>
+                                <span
+                                    id="scanner-count-badge"
+                                    class="inline-flex items-center rounded-full bg-surface-subtle border border-outline-variant px-2.5 py-0.5 font-label text-label-sm text-on-surface-subtle tabular-nums"
+                                    data-design-text-token="label-sm"
+                                >
+                                    4 Link
+                                </span>
+                            </div>
+                            <span
+                                class="font-body text-body-sm text-on-surface-muted"
+                                data-design-text-token="body-sm"
+                            >
+                                Petugas dapat membuka URL langsung di browser HP
+                                tanpa login
+                            </span>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr
+                                        class="border-b border-outline-variant bg-surface-subtle"
+                                    >
+                                        <th
+                                            scope="col"
+                                            class="px-3 py-3 whitespace-nowrap font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Label Pintu/Petugas
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-3 py-3 whitespace-nowrap font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Token URL
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-3 py-3 whitespace-nowrap font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Masa Berlaku
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-3 py-3 whitespace-nowrap font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Total Scan
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-3 py-3 whitespace-nowrap font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Status
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-3 py-3 whitespace-nowrap font-label text-label-sm text-on-surface-subtle text-right"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Hapus
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody
+                                    id="scanner-links-tbody"
+                                    class="divide-y divide-outline-variant bg-surface"
+                                >
+                                    <!-- Row 1: Active with Copied Badge visible -->
+                                    <tr
+                                        class="scanner-row hover:bg-surface-subtle/50"
+                                    >
+                                        <td
+                                            class="px-3 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <div class="flex flex-col">
+                                                <span
+                                                    class="font-label text-label-md text-on-surface"
+                                                    data-design-text-token="label-md"
+                                                    >Gate A - Pintu Utama</span
+                                                >
+                                                <span
+                                                    class="font-body text-body-sm text-on-surface-muted"
+                                                    data-design-text-token="body-sm"
+                                                    >Petugas: Andi Wijaya</span
+                                                >
+                                            </div>
+                                        </td>
+                                        <td class="px-3 py-3 align-middle">
+                                            <div
+                                                class="flex flex-col items-start gap-1.5"
+                                            >
+                                                <code
+                                                    class="rounded bg-surface-subtle border border-outline-variant px-2 py-0.5 font-mono text-mono-md text-on-surface"
+                                                    data-design-text-token="mono-md"
+                                                    >https://domain.com/scan/a8f9d8s7k2...</code
+                                                >
+                                                <div
+                                                    class="flex items-center gap-2"
+                                                >
+                                                    <button
+                                                        type="button"
+                                                        data-copy-url="https://domain.com/scan/a8f9d8s7k2m1"
+                                                        class="btn-copy-link inline-flex items-center gap-1 rounded border border-primary/30 bg-primary-container px-2.5 py-1 font-label text-label-sm text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        <span
+                                                            class="material-symbols-outlined text-[15px]"
+                                                            aria-hidden="true"
+                                                            >content_copy</span
+                                                        >
+                                                        Copy Link
+                                                    </button>
+                                                    <span
+                                                        class="copied-badge inline-flex items-center gap-1 rounded-full border border-success/30 bg-success-container px-2 py-0.5 font-label text-label-sm text-on-success-container"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        <span
+                                                            class="material-symbols-outlined text-[14px]"
+                                                            aria-hidden="true"
+                                                            >check</span
+                                                        >
+                                                        Tersalin!
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-3 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface tabular-nums"
+                                                data-design-text-token="body-sm"
+                                                >28 Nov 2026, 18:00 WIB</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-3 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-mono text-mono-md text-on-surface tabular-nums"
+                                                data-design-text-token="mono-md"
+                                                >142</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-3 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <button
+                                                type="button"
+                                                role="switch"
+                                                aria-checked="true"
+                                                aria-label="Aktifkan Gate A - Pintu Utama"
+                                                class="toggle-active relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-success p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                            >
+                                                <span
+                                                    class="toggle-knob pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-surface shadow-sm transition-transform duration-state-change ease-state-change"
+                                                ></span>
+                                            </button>
+                                        </td>
+                                        <td
+                                            class="px-3 py-3 align-middle text-right whitespace-nowrap"
+                                        >
+                                            <button
+                                                type="button"
+                                                aria-label="Hapus link Gate A - Pintu Utama"
+                                                class="btn-delete-row inline-flex h-8 w-8 items-center justify-center rounded border border-outline-variant bg-surface text-on-surface-subtle hover:border-error/40 hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change ease-state-change"
+                                            >
+                                                <span
+                                                    class="material-symbols-outlined text-[18px]"
+                                                    aria-hidden="true"
+                                                    >delete</span
+                                                >
+                                            </button>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Row 2: Active -->
+                                    <tr
+                                        class="scanner-row hover:bg-surface-subtle/50"
+                                    >
+                                        <td
+                                            class="px-3 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <div class="flex flex-col">
+                                                <span
+                                                    class="font-label text-label-md text-on-surface"
+                                                    data-design-text-token="label-md"
+                                                    >Gate B - VIP &amp;
+                                                    Speaker</span
+                                                >
+                                                <span
+                                                    class="font-body text-body-sm text-on-surface-muted"
+                                                    data-design-text-token="body-sm"
+                                                    >Petugas: Sinta Dewi</span
+                                                >
+                                            </div>
+                                        </td>
+                                        <td class="px-3 py-3 align-middle">
+                                            <div
+                                                class="flex flex-col items-start gap-1.5"
+                                            >
+                                                <code
+                                                    class="rounded bg-surface-subtle border border-outline-variant px-2 py-0.5 font-mono text-mono-md text-on-surface"
+                                                    data-design-text-token="mono-md"
+                                                    >https://domain.com/scan/b4x7q9p2w5...</code
+                                                >
+                                                <div
+                                                    class="flex items-center gap-2"
+                                                >
+                                                    <button
+                                                        type="button"
+                                                        data-copy-url="https://domain.com/scan/b4x7q9p2w5z8"
+                                                        class="btn-copy-link inline-flex items-center gap-1 rounded border border-primary/30 bg-primary-container px-2.5 py-1 font-label text-label-sm text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        <span
+                                                            class="material-symbols-outlined text-[15px]"
+                                                            aria-hidden="true"
+                                                            >content_copy</span
+                                                        >
+                                                        Copy Link
+                                                    </button>
+                                                    <span
+                                                        class="copied-badge hidden inline-flex items-center gap-1 rounded-full border border-success/30 bg-success-container px-2 py-0.5 font-label text-label-sm text-on-success-container"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        <span
+                                                            class="material-symbols-outlined text-[14px]"
+                                                            aria-hidden="true"
+                                                            >check</span
+                                                        >
+                                                        Tersalin!
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-3 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface-subtle"
+                                                data-design-text-token="body-sm"
+                                                >Tanpa Batas Waktu</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-3 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-mono text-mono-md text-on-surface tabular-nums"
+                                                data-design-text-token="mono-md"
+                                                >38</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-3 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <button
+                                                type="button"
+                                                role="switch"
+                                                aria-checked="true"
+                                                aria-label="Aktifkan Gate B - VIP &amp; Speaker"
+                                                class="toggle-active relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-success p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                            >
+                                                <span
+                                                    class="toggle-knob pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-surface shadow-sm transition-transform duration-state-change ease-state-change"
+                                                ></span>
+                                            </button>
+                                        </td>
+                                        <td
+                                            class="px-3 py-3 align-middle text-right whitespace-nowrap"
+                                        >
+                                            <button
+                                                type="button"
+                                                aria-label="Hapus link Gate B - VIP &amp; Speaker"
+                                                class="btn-delete-row inline-flex h-8 w-8 items-center justify-center rounded border border-outline-variant bg-surface text-on-surface-subtle hover:border-error/40 hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change ease-state-change"
+                                            >
+                                                <span
+                                                    class="material-symbols-outlined text-[18px]"
+                                                    aria-hidden="true"
+                                                    >delete</span
+                                                >
+                                            </button>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Row 3: Active -->
+                                    <tr
+                                        class="scanner-row hover:bg-surface-subtle/50"
+                                    >
+                                        <td
+                                            class="px-3 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <div class="flex flex-col">
+                                                <span
+                                                    class="font-label text-label-md text-on-surface"
+                                                    data-design-text-token="label-md"
+                                                    >Gate C - Registrasi
+                                                    Ulang</span
+                                                >
+                                                <span
+                                                    class="font-body text-body-sm text-on-surface-muted"
+                                                    data-design-text-token="body-sm"
+                                                    >Petugas: Bima Kusuma</span
+                                                >
+                                            </div>
+                                        </td>
+                                        <td class="px-3 py-3 align-middle">
+                                            <div
+                                                class="flex flex-col items-start gap-1.5"
+                                            >
+                                                <code
+                                                    class="rounded bg-surface-subtle border border-outline-variant px-2 py-0.5 font-mono text-mono-md text-on-surface"
+                                                    data-design-text-token="mono-md"
+                                                    >https://domain.com/scan/c9n3m6r1t4...</code
+                                                >
+                                                <div
+                                                    class="flex items-center gap-2"
+                                                >
+                                                    <button
+                                                        type="button"
+                                                        data-copy-url="https://domain.com/scan/c9n3m6r1t4v7"
+                                                        class="btn-copy-link inline-flex items-center gap-1 rounded border border-primary/30 bg-primary-container px-2.5 py-1 font-label text-label-sm text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        <span
+                                                            class="material-symbols-outlined text-[15px]"
+                                                            aria-hidden="true"
+                                                            >content_copy</span
+                                                        >
+                                                        Copy Link
+                                                    </button>
+                                                    <span
+                                                        class="copied-badge hidden inline-flex items-center gap-1 rounded-full border border-success/30 bg-success-container px-2 py-0.5 font-label text-label-sm text-on-success-container"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        <span
+                                                            class="material-symbols-outlined text-[14px]"
+                                                            aria-hidden="true"
+                                                            >check</span
+                                                        >
+                                                        Tersalin!
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-3 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-body text-body-sm text-on-surface tabular-nums"
+                                                data-design-text-token="body-sm"
+                                                >28 Nov 2026, 15:00 WIB</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-3 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-mono text-mono-md text-on-surface tabular-nums"
+                                                data-design-text-token="mono-md"
+                                                >19</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-3 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <button
+                                                type="button"
+                                                role="switch"
+                                                aria-checked="true"
+                                                aria-label="Aktifkan Gate C - Registrasi Ulang"
+                                                class="toggle-active relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-success p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                            >
+                                                <span
+                                                    class="toggle-knob pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-surface shadow-sm transition-transform duration-state-change ease-state-change"
+                                                ></span>
+                                            </button>
+                                        </td>
+                                        <td
+                                            class="px-3 py-3 align-middle text-right whitespace-nowrap"
+                                        >
+                                            <button
+                                                type="button"
+                                                aria-label="Hapus link Gate C - Registrasi Ulang"
+                                                class="btn-delete-row inline-flex h-8 w-8 items-center justify-center rounded border border-outline-variant bg-surface text-on-surface-subtle hover:border-error/40 hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change ease-state-change"
+                                            >
+                                                <span
+                                                    class="material-symbols-outlined text-[18px]"
+                                                    aria-hidden="true"
+                                                    >delete</span
+                                                >
+                                            </button>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Row 4: Inactive -->
+                                    <tr
+                                        class="scanner-row hover:bg-surface-subtle/50"
+                                    >
+                                        <td
+                                            class="px-3 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <div class="flex flex-col">
+                                                <span
+                                                    class="font-label text-label-md text-on-surface"
+                                                    data-design-text-token="label-md"
+                                                    >Meja Panitia -
+                                                    Cadangan</span
+                                                >
+                                                <span
+                                                    class="font-body text-body-sm text-on-surface-muted"
+                                                    data-design-text-token="body-sm"
+                                                    >Petugas: Belum
+                                                    Ditugaskan</span
+                                                >
+                                            </div>
+                                        </td>
+                                        <td class="px-3 py-3 align-middle">
+                                            <div
+                                                class="flex flex-col items-start gap-1.5"
+                                            >
+                                                <code
+                                                    class="rounded bg-surface-subtle border border-outline-variant px-2 py-0.5 font-mono text-mono-md text-on-surface-subtle"
+                                                    data-design-text-token="mono-md"
+                                                    >https://domain.com/scan/d2k5j8h3f6...</code
+                                                >
+                                                <div
+                                                    class="flex items-center gap-2"
+                                                >
+                                                    <button
+                                                        type="button"
+                                                        data-copy-url="https://domain.com/scan/d2k5j8h3f6p9"
+                                                        class="btn-copy-link inline-flex items-center gap-1 rounded border border-outline-variant bg-surface px-2.5 py-1 font-label text-label-sm text-on-surface-subtle hover:bg-surface-subtle transition-colors duration-state-change ease-state-change"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        <span
+                                                            class="material-symbols-outlined text-[15px]"
+                                                            aria-hidden="true"
+                                                            >content_copy</span
+                                                        >
+                                                        Copy Link
+                                                    </button>
+                                                    <span
+                                                        class="copied-badge hidden inline-flex items-center gap-1 rounded-full border border-success/30 bg-success-container px-2 py-0.5 font-label text-label-sm text-on-success-container"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        <span
+                                                            class="material-symbols-outlined text-[14px]"
+                                                            aria-hidden="true"
+                                                            >check</span
+                                                        >
+                                                        Tersalin!
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-3 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="inline-flex items-center rounded-full border border-warning/30 bg-warning-container px-2.5 py-0.5 font-label text-label-sm text-on-warning-container tabular-nums"
+                                                data-design-text-token="label-sm"
+                                                >26 Nov 2026, 20:00 WIB</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-3 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-mono text-mono-md text-on-surface-muted tabular-nums"
+                                                data-design-text-token="mono-md"
+                                                >0</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-3 py-3 align-middle whitespace-nowrap"
+                                        >
+                                            <button
+                                                type="button"
+                                                role="switch"
+                                                aria-checked="false"
+                                                aria-label="Aktifkan Meja Panitia - Cadangan"
+                                                class="toggle-active relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-outline-variant p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                            >
+                                                <span
+                                                    class="toggle-knob pointer-events-none inline-block h-5 w-5 translate-x-0 rounded-full bg-surface shadow-sm transition-transform duration-state-change ease-state-change"
+                                                ></span>
+                                            </button>
+                                        </td>
+                                        <td
+                                            class="px-3 py-3 align-middle text-right whitespace-nowrap"
+                                        >
+                                            <button
+                                                type="button"
+                                                aria-label="Hapus link Meja Panitia - Cadangan"
+                                                class="btn-delete-row inline-flex h-8 w-8 items-center justify-center rounded border border-outline-variant bg-surface text-on-surface-subtle hover:border-error/40 hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change ease-state-change"
+                                            >
+                                                <span
+                                                    class="material-symbols-outlined text-[18px]"
+                                                    aria-hidden="true"
+                                                    >delete</span
+                                                >
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+
+        <script>
+            (function () {
+                const form = document.getElementById("scanner-generator-form");
+                const gateInput = document.getElementById("gate-label-input");
+                const expiresInput =
+                    document.getElementById("expires-at-input");
+                const tbody = document.getElementById("scanner-links-tbody");
+                const countBadge = document.getElementById(
+                    "scanner-count-badge",
+                );
+
+                function updateCount() {
+                    const rows = tbody.querySelectorAll(".scanner-row").length;
+                    countBadge.textContent = rows + " Link";
+                }
+
+                function bindRowEvents(row) {
+                    const copyBtn = row.querySelector(".btn-copy-link");
+                    const badge = row.querySelector(".copied-badge");
+                    if (copyBtn && badge) {
+                        copyBtn.addEventListener("click", function () {
+                            const url = copyBtn.getAttribute("data-copy-url");
+                            if (
+                                navigator.clipboard &&
+                                navigator.clipboard.writeText
+                            ) {
+                                navigator.clipboard
+                                    .writeText(url)
+                                    .catch(function () {});
+                            }
+                            document
+                                .querySelectorAll(".copied-badge")
+                                .forEach(function (el) {
+                                    el.classList.add("hidden");
+                                });
+                            badge.classList.remove("hidden");
+                        });
+                    }
+
+                    const toggleBtn = row.querySelector(".toggle-active");
+                    if (toggleBtn) {
+                        toggleBtn.addEventListener("click", function () {
+                            const isChecked =
+                                toggleBtn.getAttribute("aria-checked") ===
+                                "true";
+                            const next = !isChecked;
+                            toggleBtn.setAttribute(
+                                "aria-checked",
+                                String(next),
+                            );
+                            const knob =
+                                toggleBtn.querySelector(".toggle-knob");
+                            if (next) {
+                                toggleBtn.classList.remove(
+                                    "bg-outline-variant",
+                                );
+                                toggleBtn.classList.add("bg-success");
+                                knob.classList.remove("translate-x-0");
+                                knob.classList.add("translate-x-5");
+                            } else {
+                                toggleBtn.classList.remove("bg-success");
+                                toggleBtn.classList.add("bg-outline-variant");
+                                knob.classList.remove("translate-x-5");
+                                knob.classList.add("translate-x-0");
+                            }
+                        });
+                    }
+
+                    const deleteBtn = row.querySelector(".btn-delete-row");
+                    if (deleteBtn) {
+                        deleteBtn.addEventListener("click", function () {
+                            row.remove();
+                            updateCount();
+                        });
+                    }
+                }
+
+                tbody.querySelectorAll(".scanner-row").forEach(bindRowEvents);
+
+                if (form) {
+                    form.addEventListener("submit", function (e) {
+                        e.preventDefault();
+                        const label = gateInput.value.trim();
+                        if (!label) return;
+
+                        const token = Math.random()
+                            .toString(36)
+                            .substring(2, 12);
+                        const url = "https://domain.com/scan/" + token;
+                        const displayUrl = url + "...";
+                        const expiresVal = expiresInput.value
+                            ? expiresInput.value.replace("T", ", ") + " WIB"
+                            : "Tanpa Batas Waktu";
+
+                        const tr = document.createElement("tr");
+                        tr.className = "scanner-row hover:bg-surface-subtle/50";
+                        tr.innerHTML =
+                            '<td class="px-3 py-3 align-middle whitespace-nowrap"><div class="flex flex-col">' +
+                            '<span class="font-label text-label-md text-on-surface" data-design-text-token="label-md"></span>' +
+                            '<span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Baru saja dibuat</span>' +
+                            "</div></td>" +
+                            '<td class="px-3 py-3 align-middle"><div class="flex flex-col items-start gap-1.5">' +
+                            '<code class="rounded bg-surface-subtle border border-outline-variant px-2 py-0.5 font-mono text-mono-md text-on-surface" data-design-text-token="mono-md"></code>' +
+                            '<div class="flex items-center gap-2">' +
+                            '<button type="button" class="btn-copy-link inline-flex items-center gap-1 rounded border border-primary/30 bg-primary-container px-2.5 py-1 font-label text-label-sm text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>Copy Link</button>' +
+                            '<span class="copied-badge hidden inline-flex items-center gap-1 rounded-full border border-success/30 bg-success-container px-2 py-0.5 font-label text-label-sm text-on-success-container" data-design-text-token="label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>Tersalin!</span>' +
+                            "</div></div></td>" +
+                            '<td class="px-3 py-3 align-middle whitespace-nowrap"><span class="font-body text-body-sm text-on-surface tabular-nums" data-design-text-token="body-sm"></span></td>' +
+                            '<td class="px-3 py-3 align-middle whitespace-nowrap"><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">0</span></td>' +
+                            '<td class="px-3 py-3 align-middle whitespace-nowrap"><button type="button" role="switch" aria-checked="true" class="toggle-active relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-success p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="toggle-knob pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-surface shadow-sm transition-transform duration-state-change ease-state-change"></span></button></td>' +
+                            '<td class="px-3 py-3 align-middle text-right whitespace-nowrap"><button type="button" class="btn-delete-row inline-flex h-8 w-8 items-center justify-center rounded border border-outline-variant bg-surface text-on-surface-subtle hover:border-error/40 hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change ease-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button></td>';
+
+                        tr.querySelector(
+                            "td:nth-child(1) span:first-child",
+                        ).textContent = label;
+                        tr.querySelector("code").textContent = displayUrl;
+                        tr.querySelector(".btn-copy-link").setAttribute(
+                            "data-copy-url",
+                            url,
+                        );
+                        tr.querySelector("td:nth-child(3) span").textContent =
+                            expiresVal;
+
+                        tbody.prepend(tr);
+                        bindRowEvents(tr);
+                        updateCount();
+                        form.reset();
+                    });
+                }
+            })();
+        </script>
+    </body>
+</html>

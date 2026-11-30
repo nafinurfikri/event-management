@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>
+            QR Check-in Scanner — Indonesia SaaS &amp; Product Summit 2026
+        </title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <script id="tailwind-config">
+            /** @type {import('tailwindcss').Config} */
+            globalThis.tailwind = globalThis.tailwind || {};
+            globalThis.tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: "#4F46E5",
+                            "on-primary": "#FFFFFF",
+                            "primary-hover": "#4338CA",
+                            "primary-container": "#EEF2FF",
+                            "on-primary-container": "#312E81",
+                            background: "#F8FAFC",
+                            "on-background": "#0F172A",
+                            surface: "#FFFFFF",
+                            "on-surface": "#0F172A",
+                            "surface-subtle": "#F1F5F9",
+                            "on-surface-subtle": "#475569",
+                            "on-surface-muted": "#64748B",
+                            outline: "#CBD5E1",
+                            "outline-variant": "#E2E8F0",
+                            success: "#10B981",
+                            "on-success": "#002113",
+                            "success-container": "#ECFDF5",
+                            "on-success-container": "#065F46",
+                            warning: "#F59E0B",
+                            "on-warning": "#2A1700",
+                            "warning-container": "#FFFBEB",
+                            "on-warning-container": "#92400E",
+                            error: "#EF4444",
+                            "on-error": "#410004",
+                            "error-container": "#FEF2F2",
+                            "on-error-container": "#991B1B",
+                        },
+                        borderRadius: {
+                            sm: "4px",
+                            DEFAULT: "8px",
+                            md: "12px",
+                            lg: "16px",
+                            xl: "24px",
+                            full: "9999px",
+                        },
+                        spacing: {
+                            "gutter-xs": "4px",
+                            "gutter-sm": "8px",
+                            "gutter-md": "16px",
+                            "gutter-lg": "24px",
+                            "gutter-xl": "32px",
+                            section: "48px",
+                            "page-margin": "24px",
+                        },
+                        fontFamily: {
+                            headline: ['"Inter"', "sans-serif"],
+                            title: ['"Inter"', "sans-serif"],
+                            body: ['"Inter"', "sans-serif"],
+                            label: ['"Inter"', "sans-serif"],
+                            mono: ['"JetBrains Mono"', "monospace"],
+                        },
+                        fontSize: {
+                            "headline-lg": [
+                                "28px",
+                                {
+                                    lineHeight: "36px",
+                                    letterSpacing: "-0.5px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "headline-lg-mobile": [
+                                "24px",
+                                {
+                                    lineHeight: "32px",
+                                    letterSpacing: "-0.25px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "headline-md": [
+                                "22px",
+                                {
+                                    lineHeight: "28px",
+                                    letterSpacing: "-0.25px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "headline-md-mobile": [
+                                "20px",
+                                {
+                                    lineHeight: "26px",
+                                    letterSpacing: "-0.2px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "title-lg": [
+                                "18px",
+                                {
+                                    lineHeight: "26px",
+                                    letterSpacing: "-0.15px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "title-md": [
+                                "16px",
+                                {
+                                    lineHeight: "24px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "body-lg": [
+                                "16px",
+                                {
+                                    lineHeight: "24px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "body-md": [
+                                "14px",
+                                {
+                                    lineHeight: "20px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "body-sm": [
+                                "13px",
+                                {
+                                    lineHeight: "18px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "label-lg": [
+                                "14px",
+                                {
+                                    lineHeight: "20px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "label-md": [
+                                "13px",
+                                {
+                                    lineHeight: "18px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "500",
+                                },
+                            ],
+                            "label-sm": [
+                                "12px",
+                                {
+                                    lineHeight: "16px",
+                                    letterSpacing: "0.1px",
+                                    fontWeight: "500",
+                                },
+                            ],
+                            "mono-md": [
+                                "15px",
+                                {
+                                    lineHeight: "22px",
+                                    letterSpacing: "0.2px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                        },
+                        transitionDuration: {
+                            "state-change": "150ms",
+                            "surface-enter": "200ms",
+                            "surface-exit": "150ms",
+                        },
+                        transitionDelay: {
+                            "state-change": "0ms",
+                            "surface-enter": "0ms",
+                            "surface-exit": "0ms",
+                        },
+                        transitionTimingFunction: {
+                            "state-change": "ease-out",
+                            "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+                            "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+                        },
+                    },
+                },
+            };
+            if (typeof module !== "undefined")
+                module.exports = globalThis.tailwind.config;
+        </script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+            rel="stylesheet"
+        />
+        <style>
+            .material-symbols-outlined,
+            .material-symbols-rounded,
+            .material-symbols-sharp,
+            .material-icons {
+                display: inline-block;
+                width: 1em;
+                height: 1em;
+                line-height: 1 !important;
+                box-sizing: content-box;
+                overflow: hidden;
+                white-space: nowrap;
+                direction: ltr;
+                vertical-align: middle;
+            }
+        </style>
+    </head>
+    <body class="bg-background text-on-background antialiased">
+        <div
+            class="min-h-[884px] flex flex-col justify-between bg-background"
+            data-stitch-vh="min-h-[884px]===min-h-screen"
+        >
+            <!-- Top Header Bar (Crisp White Card Surface) -->
+            <header
+                class="w-full border-b border-outline-variant bg-surface px-gutter-md py-gutter-md shadow-sm flex flex-col gap-gutter-sm"
+            >
+                <div class="flex items-start justify-between gap-gutter-sm">
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                        <h1
+                            class="font-title text-title-md text-on-surface truncate"
+                            data-design-text-token="title-md"
+                        >
+                            Indonesia SaaS &amp; Product Summit 2026
+                        </h1>
+                        <div class="flex items-center gap-gutter-xs">
+                            <span
+                                class="material-symbols-outlined text-[16px] text-primary shrink-0"
+                                aria-hidden="true"
+                                >meeting_room</span
+                            >
+                            <span
+                                class="font-label text-label-sm text-on-surface-subtle"
+                                data-design-text-token="label-sm"
+                                >Gate A — Pintu Utama</span
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Live Attendance Counter Pill -->
+                    <span
+                        data-component-id="badge-attendance"
+                        data-component-type="badge"
+                        data-component-variant="success"
+                        role="status"
+                        class="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success-container px-3 py-1 text-on-success-container"
+                    >
+                        <span
+                            class="h-2 w-2 rounded-full bg-success shrink-0"
+                            aria-hidden="true"
+                        ></span>
+                        <span
+                            id="attendance-counter"
+                            class="font-label text-label-sm tabular-nums"
+                            data-design-text-token="label-sm"
+                            >142 / 200 Hadir</span
+                        >
+                    </span>
+                </div>
+            </header>
+
+            <!-- Center Area: Live Back-Camera Viewfinder (60% viewport height) inside White Card -->
+            <main
+                class="flex-1 flex flex-col justify-center px-gutter-md py-gutter-md"
+            >
+                <div
+                    class="rounded-lg border border-outline-variant bg-surface p-gutter-sm shadow-sm"
+                >
+                    <div
+                        aria-label="Jendela Pemindai QR Code Kamera Belakang"
+                        class="relative w-full overflow-hidden rounded-md border border-outline-variant bg-on-surface flex items-center justify-center"
+                        style="min-height: 60vh"
+                    >
+                        <img
+                            id="camera-feed-img"
+                            src="https://lh3.googleusercontent.com/aida/ALJJyrD8wsUQcym-SYDtXIbukxSA4WH-W5Zt1y2d_KpMyBJHHrqU09cxWkMlM2ytqeJ1-5kJTz3T4_-yGMZKU-3vQXNxM1PEnSgbikhULuuvqEFJTUH6t4s1hsObatmBdyEniEz6uEgW3qhutqTuDtDA18OVumSO-OW_M10G6Cf6wKYGQ4wPL06RmfHr30j2-qcHM-39oW0KfYjmC_2n5MQuIwRCo99QKNr0yfmzTyZ7OpJiDI3ANzHW_n2XMwmlBSGCdT0"
+                            alt="Tampilan kamera belakang memindai QR Code tiket peserta"
+                            class="absolute inset-0 h-full w-full object-cover"
+                        />
+
+                        <!-- Subtle dark scrim for reticle contrast -->
+                        <div
+                            class="absolute inset-0 bg-on-surface/20"
+                            aria-hidden="true"
+                        ></div>
+
+                        <!-- Scanner Reticle with Bright Corner Brackets & Laser Line -->
+                        <div
+                            class="relative z-10 h-56 w-56 flex items-center justify-center"
+                        >
+                            <span
+                                class="absolute top-0 left-0 h-8 w-8 rounded-tl-md border-t-4 border-l-4 border-success"
+                                aria-hidden="true"
+                            ></span>
+                            <span
+                                class="absolute top-0 right-0 h-8 w-8 rounded-tr-md border-t-4 border-r-4 border-success"
+                                aria-hidden="true"
+                            ></span>
+                            <span
+                                class="absolute bottom-0 left-0 h-8 w-8 rounded-bl-md border-b-4 border-l-4 border-success"
+                                aria-hidden="true"
+                            ></span>
+                            <span
+                                class="absolute bottom-0 right-0 h-8 w-8 rounded-br-md border-b-4 border-r-4 border-success"
+                                aria-hidden="true"
+                            ></span>
+
+                            <!-- Horizontal Scanning Laser Line -->
+                            <div
+                                class="w-full h-0.5 bg-success opacity-90"
+                                aria-hidden="true"
+                            ></div>
+                        </div>
+
+                        <!-- Instruction Pill -->
+                        <div
+                            class="absolute bottom-3 left-3 right-3 z-10 flex justify-center"
+                        >
+                            <div
+                                class="inline-flex items-center gap-gutter-xs rounded-full border border-outline-variant bg-surface/95 px-3.5 py-1.5 text-on-surface shadow-sm"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[16px] text-primary shrink-0"
+                                    aria-hidden="true"
+                                    >qr_code_scanner</span
+                                >
+                                <span
+                                    id="scanner-hint"
+                                    class="font-label text-label-sm"
+                                    data-design-text-token="label-sm"
+                                    >Arahkan kamera ke QR Code tiket
+                                    peserta</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Bottom Control Bar (Crisp White Surface) -->
+            <footer
+                class="w-full border-t border-outline-variant bg-surface px-gutter-md py-gutter-md flex flex-col gap-gutter-md"
+            >
+                <!-- Scan Result Feedback Banner -->
+                <div
+                    id="scan-result-banner"
+                    role="status"
+                    class="hidden items-center justify-between gap-gutter-sm rounded-md border border-success/40 bg-success-container px-gutter-md py-gutter-sm text-on-success-container"
+                >
+                    <div class="flex items-center gap-gutter-sm min-w-0">
+                        <span
+                            id="scan-result-icon"
+                            class="material-symbols-outlined text-[20px] text-success shrink-0"
+                            aria-hidden="true"
+                            >check_circle</span
+                        >
+                        <div class="flex flex-col min-w-0">
+                            <span
+                                id="scan-result-title"
+                                class="font-label text-label-md truncate"
+                                data-design-text-token="label-md"
+                                >Check-in Berhasil</span
+                            >
+                            <span
+                                id="scan-result-desc"
+                                class="font-body text-body-sm truncate"
+                                data-design-text-token="body-sm"
+                                >Nadya Putri Pratama · Reguler</span
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Camera Switch & Flashlight Controls -->
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                    <button
+                        id="btn-camera-switch"
+                        data-component-id="button-camera"
+                        data-component-type="button"
+                        data-component-variant="with-icon"
+                        type="button"
+                        class="inline-flex items-center justify-center gap-gutter-xs rounded border border-outline-variant bg-surface px-3 py-2.5 text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                        <span
+                            class="material-symbols-outlined text-[20px] text-primary"
+                            aria-hidden="true"
+                            >cameraswitch</span
+                        >
+                        <span
+                            id="camera-label"
+                            class="font-label text-label-md"
+                            data-design-text-token="label-md"
+                            >Ganti Kamera</span
+                        >
+                    </button>
+
+                    <button
+                        id="btn-flashlight"
+                        data-component-id="button-flash"
+                        data-component-type="button"
+                        data-component-variant="with-icon"
+                        type="button"
+                        aria-pressed="false"
+                        class="inline-flex items-center justify-center gap-gutter-xs rounded border border-outline-variant bg-surface px-3 py-2.5 text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                        <span
+                            id="flash-icon"
+                            class="material-symbols-outlined text-[20px] text-on-surface-subtle"
+                            aria-hidden="true"
+                            >flash_off</span
+                        >
+                        <span
+                            id="flash-label"
+                            class="font-label text-label-md"
+                            data-design-text-token="label-md"
+                            >Lampu Mati</span
+                        >
+                    </button>
+                </div>
+
+                <!-- Collapsible Manual Ticket Code Input Fallback -->
+                <div
+                    class="rounded-md border border-outline-variant bg-surface-subtle p-gutter-sm flex flex-col gap-gutter-sm"
+                >
+                    <button
+                        id="btn-toggle-manual"
+                        type="button"
+                        aria-expanded="true"
+                        aria-controls="manual-code-panel"
+                        class="w-full flex items-center justify-between gap-gutter-sm text-left text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-1 py-0.5"
+                    >
+                        <div class="flex items-center gap-gutter-xs">
+                            <span
+                                class="material-symbols-outlined text-[18px] text-primary shrink-0"
+                                aria-hidden="true"
+                                >keyboard</span
+                            >
+                            <span
+                                class="font-label text-label-md"
+                                data-design-text-token="label-md"
+                                >Masukkan Kode Tiket Manual</span
+                            >
+                        </div>
+                        <span
+                            id="manual-chevron"
+                            class="material-symbols-outlined text-[18px] text-on-surface-subtle"
+                            aria-hidden="true"
+                            >expand_less</span
+                        >
+                    </button>
+
+                    <form
+                        id="manual-code-panel"
+                        class="flex items-center gap-gutter-sm"
+                        novalidate
+                    >
+                        <input
+                            id="manual-code-input"
+                            type="text"
+                            placeholder="EVH-2026-0143"
+                            aria-label="Kode Tiket Manual"
+                            class="flex-1 min-w-0 rounded border border-outline bg-surface px-3 py-2 font-mono text-mono-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                        />
+                        <button
+                            id="btn-verify-manual"
+                            data-component-id="button-primary"
+                            data-component-type="button"
+                            data-component-variant="primary"
+                            type="submit"
+                            class="shrink-0 rounded bg-primary px-4 py-2.5 text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                            <span
+                                class="font-label text-label-md"
+                                data-design-text-token="label-md"
+                                >Verifikasi</span
+                            >
+                        </button>
+                    </form>
+                </div>
+            </footer>
+        </div>
+
+        <script>
+            (function () {
+                const btnCamera = document.getElementById("btn-camera-switch");
+                const cameraLabel = document.getElementById("camera-label");
+                const scannerHint = document.getElementById("scanner-hint");
+                let isBackCamera = true;
+
+                btnCamera.addEventListener("click", function () {
+                    isBackCamera = !isBackCamera;
+                    cameraLabel.textContent = isBackCamera
+                        ? "Ganti Kamera"
+                        : "Kamera Depan";
+                    scannerHint.textContent = isBackCamera
+                        ? "Arahkan kamera ke QR Code tiket peserta"
+                        : "Kamera depan aktif — arahkan QR Code";
+                });
+
+                const btnFlash = document.getElementById("btn-flashlight");
+                const flashIcon = document.getElementById("flash-icon");
+                const flashLabel = document.getElementById("flash-label");
+                let flashOn = false;
+
+                btnFlash.addEventListener("click", function () {
+                    flashOn = !flashOn;
+                    btnFlash.setAttribute(
+                        "aria-pressed",
+                        flashOn ? "true" : "false",
+                    );
+                    flashIcon.textContent = flashOn ? "flash_on" : "flash_off";
+                    flashIcon.classList.toggle("text-warning", flashOn);
+                    flashIcon.classList.toggle(
+                        "text-on-surface-subtle",
+                        !flashOn,
+                    );
+                    flashLabel.textContent = flashOn
+                        ? "Lampu Nyala"
+                        : "Lampu Mati";
+                });
+
+                const btnToggleManual =
+                    document.getElementById("btn-toggle-manual");
+                const manualPanel =
+                    document.getElementById("manual-code-panel");
+                const manualChevron = document.getElementById("manual-chevron");
+                let manualOpen = true;
+
+                btnToggleManual.addEventListener("click", function () {
+                    manualOpen = !manualOpen;
+                    btnToggleManual.setAttribute(
+                        "aria-expanded",
+                        manualOpen ? "true" : "false",
+                    );
+                    manualPanel.classList.toggle("hidden", !manualOpen);
+                    manualChevron.textContent = manualOpen
+                        ? "expand_less"
+                        : "expand_more";
+                });
+
+                const attendanceCounter =
+                    document.getElementById("attendance-counter");
+                const scanBanner =
+                    document.getElementById("scan-result-banner");
+                const scanTitle = document.getElementById("scan-result-title");
+                const scanDesc = document.getElementById("scan-result-desc");
+                const scanIcon = document.getElementById("scan-result-icon");
+                const manualInput =
+                    document.getElementById("manual-code-input");
+                let hadirCount = 142;
+
+                manualPanel.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    const code = manualInput.value.trim().toUpperCase();
+                    scanBanner.classList.remove(
+                        "hidden",
+                        "border-success/40",
+                        "bg-success-container",
+                        "text-on-success-container",
+                        "border-error/40",
+                        "bg-error-container",
+                        "text-on-error-container",
+                    );
+                    scanBanner.classList.add("flex");
+
+                    if (!code || code.length < 4) {
+                        scanBanner.classList.add(
+                            "border-error/40",
+                            "bg-error-container",
+                            "text-on-error-container",
+                        );
+                        scanIcon.textContent = "error";
+                        scanIcon.classList.remove("text-success");
+                        scanIcon.classList.add("text-error");
+                        scanTitle.textContent = "Kode Tiket Tidak Valid";
+                        scanDesc.textContent =
+                            "Masukkan kode tiket yang benar (mis. EVH-2026-0143).";
+                        return;
+                    }
+
+                    hadirCount += 1;
+                    attendanceCounter.textContent = hadirCount + " / 200 Hadir";
+                    scanBanner.classList.add(
+                        "border-success/40",
+                        "bg-success-container",
+                        "text-on-success-container",
+                    );
+                    scanIcon.textContent = "check_circle";
+                    scanIcon.classList.remove("text-error");
+                    scanIcon.classList.add("text-success");
+                    scanTitle.textContent = "Check-in Berhasil (" + code + ")";
+                    scanDesc.textContent =
+                        "Nadya Putri Pratama · Tiket Reguler";
+                    manualInput.value = "";
+                });
+            })();
+        </script>
+    </body>
+</html>

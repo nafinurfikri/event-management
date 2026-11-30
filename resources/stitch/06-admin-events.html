@@ -1,0 +1,1285 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Manajemen Event — Event Check-in Admin</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <script id="tailwind-config">
+            /** @type {import('tailwindcss').Config} */
+            globalThis.tailwind = globalThis.tailwind || {};
+            globalThis.tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: "#4F46E5",
+                            "on-primary": "#FFFFFF",
+                            "primary-hover": "#4338CA",
+                            "primary-container": "#EEF2FF",
+                            "on-primary-container": "#312E81",
+                            background: "#F8FAFC",
+                            "on-background": "#0F172A",
+                            surface: "#FFFFFF",
+                            "on-surface": "#0F172A",
+                            "surface-subtle": "#F1F5F9",
+                            "on-surface-subtle": "#475569",
+                            "on-surface-muted": "#64748B",
+                            outline: "#CBD5E1",
+                            "outline-variant": "#E2E8F0",
+                            success: "#10B981",
+                            "on-success": "#002113",
+                            "success-container": "#ECFDF5",
+                            "on-success-container": "#065F46",
+                            warning: "#F59E0B",
+                            "on-warning": "#2A1700",
+                            "warning-container": "#FFFBEB",
+                            "on-warning-container": "#92400E",
+                            error: "#EF4444",
+                            "on-error": "#410004",
+                            "error-container": "#FEF2F2",
+                            "on-error-container": "#991B1B",
+                        },
+                        borderRadius: {
+                            sm: "4px",
+                            DEFAULT: "8px",
+                            md: "12px",
+                            lg: "16px",
+                            xl: "24px",
+                            full: "9999px",
+                        },
+                        spacing: {
+                            "gutter-xs": "4px",
+                            "gutter-sm": "8px",
+                            "gutter-md": "16px",
+                            "gutter-lg": "24px",
+                            "gutter-xl": "32px",
+                            section: "48px",
+                            "page-margin": "24px",
+                        },
+                        fontFamily: {
+                            headline: ['"Inter"', "sans-serif"],
+                            title: ['"Inter"', "sans-serif"],
+                            body: ['"Inter"', "sans-serif"],
+                            label: ['"Inter"', "sans-serif"],
+                            mono: ['"JetBrains Mono"', "monospace"],
+                        },
+                        fontSize: {
+                            "headline-lg": [
+                                "28px",
+                                {
+                                    lineHeight: "36px",
+                                    letterSpacing: "-0.5px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "headline-lg-mobile": [
+                                "24px",
+                                {
+                                    lineHeight: "32px",
+                                    letterSpacing: "-0.25px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "headline-md": [
+                                "22px",
+                                {
+                                    lineHeight: "28px",
+                                    letterSpacing: "-0.25px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "headline-md-mobile": [
+                                "20px",
+                                {
+                                    lineHeight: "26px",
+                                    letterSpacing: "-0.2px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "title-lg": [
+                                "18px",
+                                {
+                                    lineHeight: "26px",
+                                    letterSpacing: "-0.15px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "title-md": [
+                                "16px",
+                                {
+                                    lineHeight: "24px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "body-lg": [
+                                "16px",
+                                {
+                                    lineHeight: "24px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "body-md": [
+                                "14px",
+                                {
+                                    lineHeight: "20px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "body-sm": [
+                                "13px",
+                                {
+                                    lineHeight: "18px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "label-lg": [
+                                "14px",
+                                {
+                                    lineHeight: "20px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "label-md": [
+                                "13px",
+                                {
+                                    lineHeight: "18px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "500",
+                                },
+                            ],
+                            "label-sm": [
+                                "12px",
+                                {
+                                    lineHeight: "16px",
+                                    letterSpacing: "0.1px",
+                                    fontWeight: "500",
+                                },
+                            ],
+                            "mono-md": [
+                                "15px",
+                                {
+                                    lineHeight: "22px",
+                                    letterSpacing: "0.2px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                        },
+                        transitionDuration: {
+                            "state-change": "150ms",
+                            "surface-enter": "200ms",
+                            "surface-exit": "150ms",
+                        },
+                        transitionDelay: {
+                            "state-change": "0ms",
+                            "surface-enter": "0ms",
+                            "surface-exit": "0ms",
+                        },
+                        transitionTimingFunction: {
+                            "state-change": "ease-out",
+                            "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+                            "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+                        },
+                    },
+                },
+            };
+            if (typeof module !== "undefined")
+                module.exports = globalThis.tailwind.config;
+        </script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+            rel="stylesheet"
+        />
+        <style>
+            .material-symbols-outlined,
+            .material-symbols-rounded,
+            .material-symbols-sharp,
+            .material-icons {
+                display: inline-block;
+                width: 1em;
+                height: 1em;
+                line-height: 1 !important;
+                box-sizing: content-box;
+                overflow: hidden;
+                white-space: nowrap;
+                direction: ltr;
+                vertical-align: middle;
+            }
+        </style>
+    </head>
+    <body class="bg-background text-on-background antialiased">
+        <div
+            class="min-h-[1024px] flex bg-background"
+            data-stitch-vh="min-h-[1024px]===min-h-screen"
+        >
+            <!-- Fixed Left Sidebar -->
+            <aside
+                class="w-56 shrink-0 min-h-[1024px] border-r border-outline-variant bg-surface flex flex-col justify-between"
+                data-stitch-vh="min-h-[1024px]===min-h-screen"
+            >
+                <div class="flex flex-col">
+                    <!-- Brand Header -->
+                    <div
+                        class="h-16 px-gutter-md border-b border-outline-variant flex items-center gap-gutter-sm"
+                    >
+                        <div
+                            class="flex h-9 w-9 items-center justify-center rounded bg-primary text-on-primary shrink-0"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px]"
+                                aria-hidden="true"
+                                >qr_code_2</span
+                            >
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                            <span
+                                class="font-title text-title-md text-on-surface truncate"
+                                data-design-text-token="title-md"
+                                >EventHub</span
+                            >
+                            <span
+                                class="font-label text-label-sm text-on-surface-muted"
+                                data-design-text-token="label-sm"
+                                >Admin Panel</span
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Primary Navigation -->
+                    <nav
+                        aria-label="Navigasi Admin"
+                        class="p-3 flex flex-col gap-1"
+                    >
+                        <a
+                            href="#"
+                            aria-current="page"
+                            class="flex items-center gap-gutter-sm rounded bg-primary-container px-3 py-2.5 text-on-primary-container font-label text-label-md"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px] text-primary shrink-0"
+                                aria-hidden="true"
+                                >event</span
+                            >
+                            <span data-design-text-token="label-md"
+                                >Dashboard Event</span
+                            >
+                        </a>
+
+                        <a
+                            href="#"
+                            class="flex items-center gap-gutter-sm rounded px-3 py-2.5 text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change font-label text-label-md"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px] shrink-0"
+                                aria-hidden="true"
+                                >receipt_long</span
+                            >
+                            <span
+                                class="truncate"
+                                data-design-text-token="label-md"
+                                >Verifikasi Pembayaran</span
+                            >
+                        </a>
+
+                        <a
+                            href="../qr-checkin-scanner/QrCheckinScanner.html"
+                            class="flex items-center gap-gutter-sm rounded px-3 py-2.5 text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change font-label text-label-md"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px] shrink-0"
+                                aria-hidden="true"
+                                >qr_code_scanner</span
+                            >
+                            <span data-design-text-token="label-md"
+                                >Link Scanner</span
+                            >
+                        </a>
+
+                        <a
+                            href="#"
+                            class="flex items-center gap-gutter-sm rounded px-3 py-2.5 text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change font-label text-label-md"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px] shrink-0"
+                                aria-hidden="true"
+                                >bar_chart</span
+                            >
+                            <span data-design-text-token="label-md"
+                                >Laporan Kehadiran</span
+                            >
+                        </a>
+                    </nav>
+                </div>
+
+                <div class="p-3 border-t border-outline-variant">
+                    <div
+                        class="rounded-md bg-surface-subtle border border-outline-variant p-gutter-sm flex items-center gap-gutter-sm"
+                    >
+                        <span
+                            class="material-symbols-outlined text-[18px] text-primary shrink-0"
+                            aria-hidden="true"
+                            >verified_user</span
+                        >
+                        <span
+                            class="font-body text-body-sm text-on-surface-subtle"
+                            data-design-text-token="body-sm"
+                            >Admin Aktif</span
+                        >
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Column -->
+            <div class="flex-1 min-w-0 flex flex-col">
+                <!-- Top Header Bar -->
+                <header
+                    class="h-16 border-b border-outline-variant bg-surface px-gutter-lg flex items-center justify-between gap-gutter-md"
+                >
+                    <div class="flex items-center gap-gutter-sm">
+                        <span
+                            class="font-body text-body-md text-on-surface-muted"
+                            data-design-text-token="body-md"
+                            >Panel Kontrol Penyelenggara</span
+                        >
+                    </div>
+
+                    <div class="flex items-center gap-gutter-md">
+                        <div class="flex items-center gap-gutter-sm">
+                            <div
+                                class="flex h-9 w-9 items-center justify-center rounded-full bg-primary-container text-on-primary-container font-label text-label-md"
+                                data-design-text-token="label-md"
+                            >
+                                RA
+                            </div>
+                            <div class="flex flex-col">
+                                <span
+                                    class="font-label text-label-md text-on-surface"
+                                    data-design-text-token="label-md"
+                                    >Raka Pratama</span
+                                >
+                                <span
+                                    class="font-body text-body-sm text-on-surface-muted"
+                                    data-design-text-token="body-sm"
+                                    >admin@eventhub.id</span
+                                >
+                            </div>
+                        </div>
+
+                        <a
+                            href="../admin-login/AdminLogin.html"
+                            class="inline-flex items-center gap-1.5 rounded border border-outline-variant bg-surface px-3 py-1.5 font-label text-label-md text-on-surface-subtle transition-colors duration-state-change ease-state-change hover:bg-surface-subtle hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[18px]"
+                                aria-hidden="true"
+                                >logout</span
+                            >
+                            <span data-design-text-token="label-md"
+                                >Logout</span
+                            >
+                        </a>
+                    </div>
+                </header>
+
+                <!-- Main Content -->
+                <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+                    <!-- Page Header -->
+                    <div
+                        class="flex flex-wrap items-center justify-between gap-gutter-md"
+                    >
+                        <div class="flex flex-col gap-1">
+                            <h1
+                                class="font-headline text-headline-lg text-on-surface"
+                                data-design-text-token="headline-lg"
+                            >
+                                Manajemen Event
+                            </h1>
+                            <p
+                                class="font-body text-body-md text-on-surface-muted"
+                                data-design-text-token="body-md"
+                            >
+                                Kelola jadwal acara, kuota aktif, instruksi
+                                pembayaran, dan akses cepat ke scanner gate.
+                            </p>
+                        </div>
+
+                        <button
+                            id="btn-create-event"
+                            data-component-id="button-primary"
+                            data-component-type="button"
+                            data-component-variant="primary"
+                            type="button"
+                            class="inline-flex items-center gap-2 rounded bg-primary px-4 py-2.5 text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[18px]"
+                                aria-hidden="true"
+                                >add</span
+                            >
+                            <span
+                                class="font-label text-label-lg"
+                                data-design-text-token="label-lg"
+                                >Buat Event Baru</span
+                            >
+                        </button>
+                    </div>
+
+                    <!-- Events Table Card -->
+                    <section
+                        aria-label="Daftar Event"
+                        data-component-id="card-events-table"
+                        data-component-type="card"
+                        data-component-variant="elevated"
+                        class="rounded-lg border border-outline-variant bg-surface shadow-sm overflow-hidden"
+                    >
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr
+                                        class="border-b border-outline-variant bg-surface-subtle"
+                                    >
+                                        <th
+                                            scope="col"
+                                            class="px-3 py-3 font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Nama Event
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-3 py-3 font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Jadwal
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-3 py-3 font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Harga
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-3 py-3 font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Kuota Aktif
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-3 py-3 font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Aktif
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-3 py-3 font-label text-label-sm text-on-surface-subtle text-right"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Aksi
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody
+                                    id="events-table-body"
+                                    class="divide-y divide-outline-variant"
+                                >
+                                    <!-- Row 1 -->
+                                    <tr
+                                        class="hover:bg-surface-subtle/50 transition-colors duration-state-change ease-state-change"
+                                    >
+                                        <td
+                                            class="px-3 py-gutter-md align-middle whitespace-nowrap"
+                                        >
+                                            <div class="flex flex-col">
+                                                <span
+                                                    class="font-title text-title-md text-on-surface"
+                                                    data-design-text-token="title-md"
+                                                    >Indonesia SaaS Summit
+                                                    2026</span
+                                                >
+                                                <span
+                                                    class="font-body text-body-sm text-on-surface-muted"
+                                                    data-design-text-token="body-sm"
+                                                    >Menara Mandiri,
+                                                    Jakarta</span
+                                                >
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-3 py-gutter-md align-middle whitespace-nowrap"
+                                        >
+                                            <div class="flex flex-col">
+                                                <span
+                                                    class="font-label text-label-md text-on-surface tabular-nums"
+                                                    data-design-text-token="label-md"
+                                                    >12 Des 2026</span
+                                                >
+                                                <span
+                                                    class="font-body text-body-sm text-on-surface-muted tabular-nums"
+                                                    data-design-text-token="body-sm"
+                                                    >09:00 WIB</span
+                                                >
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-3 py-gutter-md align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-label text-label-md text-on-surface tabular-nums"
+                                                data-design-text-token="label-md"
+                                                >Rp 150.000</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-3 py-gutter-md align-middle"
+                                        >
+                                            <div
+                                                class="w-36 flex flex-col gap-1"
+                                            >
+                                                <span
+                                                    class="font-label text-label-sm text-on-surface tabular-nums"
+                                                    data-design-text-token="label-sm"
+                                                    >65 / 100 Kuota Aktif</span
+                                                >
+                                                <div
+                                                    class="h-2 w-full overflow-hidden rounded-full bg-surface-subtle border border-outline-variant"
+                                                >
+                                                    <div
+                                                        class="h-full rounded-full bg-primary"
+                                                        style="width: 65%"
+                                                    ></div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-3 py-gutter-md align-middle"
+                                        >
+                                            <button
+                                                type="button"
+                                                role="switch"
+                                                aria-checked="true"
+                                                aria-label="Status aktif Indonesia SaaS Summit 2026"
+                                                class="event-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-success p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                            >
+                                                <span
+                                                    class="inline-block h-5 w-5 translate-x-5 rounded-full bg-surface shadow-sm transition-transform duration-state-change ease-state-change"
+                                                ></span>
+                                            </button>
+                                        </td>
+                                        <td
+                                            class="px-3 py-gutter-md align-middle text-right"
+                                        >
+                                            <div
+                                                class="flex flex-col items-end gap-1.5"
+                                            >
+                                                <span
+                                                    class="inline-flex items-center rounded-full border border-outline-variant bg-surface-subtle px-2 py-0.5 font-mono text-mono-md text-on-surface-subtle"
+                                                    data-design-text-token="mono-md"
+                                                    >domain.com/e/saas-summit-2026</span
+                                                >
+                                                <div
+                                                    class="inline-flex items-center justify-end gap-1.5"
+                                                >
+                                                    <button
+                                                        type="button"
+                                                        data-copy-reg-url="https://domain.com/e/saas-summit-2026"
+                                                        class="btn-copy-reg inline-flex items-center gap-1 rounded border border-outline-variant bg-surface px-2 py-1 font-label text-label-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        <span
+                                                            class="material-symbols-outlined text-[14px]"
+                                                            aria-hidden="true"
+                                                            >link</span
+                                                        >
+                                                        Copy Link Registrasi
+                                                    </button>
+                                                    <span
+                                                        class="reg-copied-badge inline-flex items-center gap-1 rounded-full border border-success/30 bg-success-container px-2 py-0.5 font-label text-label-sm text-on-success-container"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        <span
+                                                            class="material-symbols-outlined text-[14px]"
+                                                            aria-hidden="true"
+                                                            >check</span
+                                                        >
+                                                        Link Tersalin!
+                                                    </span>
+                                                </div>
+                                                <div
+                                                    class="inline-flex items-center justify-end gap-1"
+                                                >
+                                                    <button
+                                                        type="button"
+                                                        class="rounded border border-outline-variant bg-surface px-2 py-1 font-label text-label-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        Peserta
+                                                    </button>
+                                                    <a
+                                                        href="../qr-checkin-scanner/QrCheckinScanner.html"
+                                                        class="rounded border border-outline-variant bg-surface px-2 py-1 font-label text-label-sm text-primary hover:bg-primary-container"
+                                                        data-design-text-token="label-sm"
+                                                        >Scanner</a
+                                                    >
+                                                    <button
+                                                        type="button"
+                                                        class="rounded border border-outline-variant bg-surface px-2 py-1 font-label text-label-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        Laporan
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        data-edit-event="Indonesia SaaS Summit 2026"
+                                                        class="btn-edit-event rounded border border-outline-variant bg-surface px-2 py-1 font-label text-label-sm text-on-surface hover:bg-surface-subtle"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        Edit
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Row 2 -->
+                                    <tr
+                                        class="hover:bg-surface-subtle/50 transition-colors duration-state-change ease-state-change"
+                                    >
+                                        <td
+                                            class="px-3 py-gutter-md align-middle whitespace-nowrap"
+                                        >
+                                            <div class="flex flex-col">
+                                                <span
+                                                    class="font-title text-title-md text-on-surface"
+                                                    data-design-text-token="title-md"
+                                                    >AI Engineering
+                                                    Workshop</span
+                                                >
+                                                <span
+                                                    class="font-body text-body-sm text-on-surface-muted"
+                                                    data-design-text-token="body-sm"
+                                                    >GoWork Pacific Place,
+                                                    Jakarta</span
+                                                >
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-3 py-gutter-md align-middle whitespace-nowrap"
+                                        >
+                                            <div class="flex flex-col">
+                                                <span
+                                                    class="font-label text-label-md text-on-surface tabular-nums"
+                                                    data-design-text-token="label-md"
+                                                    >19 Des 2026</span
+                                                >
+                                                <span
+                                                    class="font-body text-body-sm text-on-surface-muted tabular-nums"
+                                                    data-design-text-token="body-sm"
+                                                    >13:00 WIB</span
+                                                >
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-3 py-gutter-md align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-label text-label-md text-on-surface tabular-nums"
+                                                data-design-text-token="label-md"
+                                                >Rp 250.000</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-3 py-gutter-md align-middle"
+                                        >
+                                            <div
+                                                class="w-36 flex flex-col gap-1"
+                                            >
+                                                <span
+                                                    class="font-label text-label-sm text-on-surface tabular-nums"
+                                                    data-design-text-token="label-sm"
+                                                    >42 / 50 Kuota Aktif</span
+                                                >
+                                                <div
+                                                    class="h-2 w-full overflow-hidden rounded-full bg-surface-subtle border border-outline-variant"
+                                                >
+                                                    <div
+                                                        class="h-full rounded-full bg-success"
+                                                        style="width: 84%"
+                                                    ></div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-3 py-gutter-md align-middle"
+                                        >
+                                            <button
+                                                type="button"
+                                                role="switch"
+                                                aria-checked="true"
+                                                aria-label="Status aktif AI Engineering Workshop"
+                                                class="event-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-success p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                            >
+                                                <span
+                                                    class="inline-block h-5 w-5 translate-x-5 rounded-full bg-surface shadow-sm transition-transform duration-state-change ease-state-change"
+                                                ></span>
+                                            </button>
+                                        </td>
+                                        <td
+                                            class="px-3 py-gutter-md align-middle text-right"
+                                        >
+                                            <div
+                                                class="flex flex-col items-end gap-1.5"
+                                            >
+                                                <span
+                                                    class="inline-flex items-center rounded-full border border-outline-variant bg-surface-subtle px-2 py-0.5 font-mono text-mono-md text-on-surface-subtle"
+                                                    data-design-text-token="mono-md"
+                                                    >domain.com/e/ai-workshop-2026</span
+                                                >
+                                                <div
+                                                    class="inline-flex items-center justify-end gap-1.5"
+                                                >
+                                                    <button
+                                                        type="button"
+                                                        data-copy-reg-url="https://domain.com/e/ai-workshop-2026"
+                                                        class="btn-copy-reg inline-flex items-center gap-1 rounded border border-outline-variant bg-surface px-2 py-1 font-label text-label-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        <span
+                                                            class="material-symbols-outlined text-[14px]"
+                                                            aria-hidden="true"
+                                                            >link</span
+                                                        >
+                                                        Copy Link Registrasi
+                                                    </button>
+                                                    <span
+                                                        class="reg-copied-badge hidden inline-flex items-center gap-1 rounded-full border border-success/30 bg-success-container px-2 py-0.5 font-label text-label-sm text-on-success-container"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        <span
+                                                            class="material-symbols-outlined text-[14px]"
+                                                            aria-hidden="true"
+                                                            >check</span
+                                                        >
+                                                        Link Tersalin!
+                                                    </span>
+                                                </div>
+                                                <div
+                                                    class="inline-flex items-center justify-end gap-1"
+                                                >
+                                                    <button
+                                                        type="button"
+                                                        class="rounded border border-outline-variant bg-surface px-2 py-1 font-label text-label-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        Peserta
+                                                    </button>
+                                                    <a
+                                                        href="../qr-checkin-scanner/QrCheckinScanner.html"
+                                                        class="rounded border border-outline-variant bg-surface px-2 py-1 font-label text-label-sm text-primary hover:bg-primary-container"
+                                                        data-design-text-token="label-sm"
+                                                        >Scanner</a
+                                                    >
+                                                    <button
+                                                        type="button"
+                                                        class="rounded border border-outline-variant bg-surface px-2 py-1 font-label text-label-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        Laporan
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        data-edit-event="AI Engineering Workshop"
+                                                        class="btn-edit-event rounded border border-outline-variant bg-surface px-2 py-1 font-label text-label-sm text-on-surface hover:bg-surface-subtle"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        Edit
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Row 3 -->
+                                    <tr
+                                        class="hover:bg-surface-subtle/50 transition-colors duration-state-change ease-state-change"
+                                    >
+                                        <td
+                                            class="px-3 py-gutter-md align-middle whitespace-nowrap"
+                                        >
+                                            <div class="flex flex-col">
+                                                <span
+                                                    class="font-title text-title-md text-on-surface"
+                                                    data-design-text-token="title-md"
+                                                    >Frontend Meetup #14</span
+                                                >
+                                                <span
+                                                    class="font-body text-body-sm text-on-surface-muted"
+                                                    data-design-text-token="body-sm"
+                                                    >Block71 Jakarta,
+                                                    Kuningan</span
+                                                >
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-3 py-gutter-md align-middle whitespace-nowrap"
+                                        >
+                                            <div class="flex flex-col">
+                                                <span
+                                                    class="font-label text-label-md text-on-surface tabular-nums"
+                                                    data-design-text-token="label-md"
+                                                    >24 Jan 2027</span
+                                                >
+                                                <span
+                                                    class="font-body text-body-sm text-on-surface-muted tabular-nums"
+                                                    data-design-text-token="body-sm"
+                                                    >18:30 WIB</span
+                                                >
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-3 py-gutter-md align-middle whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="font-label text-label-md text-on-surface tabular-nums"
+                                                data-design-text-token="label-md"
+                                                >Rp 75.000</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-3 py-gutter-md align-middle"
+                                        >
+                                            <div
+                                                class="w-36 flex flex-col gap-1"
+                                            >
+                                                <span
+                                                    class="font-label text-label-sm text-on-surface tabular-nums"
+                                                    data-design-text-token="label-sm"
+                                                    >18 / 80 Kuota Aktif</span
+                                                >
+                                                <div
+                                                    class="h-2 w-full overflow-hidden rounded-full bg-surface-subtle border border-outline-variant"
+                                                >
+                                                    <div
+                                                        class="h-full rounded-full bg-primary"
+                                                        style="width: 23%"
+                                                    ></div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-3 py-gutter-md align-middle"
+                                        >
+                                            <button
+                                                type="button"
+                                                role="switch"
+                                                aria-checked="false"
+                                                aria-label="Status aktif Frontend Meetup #14"
+                                                class="event-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-outline p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                            >
+                                                <span
+                                                    class="inline-block h-5 w-5 translate-x-0 rounded-full bg-surface shadow-sm transition-transform duration-state-change ease-state-change"
+                                                ></span>
+                                            </button>
+                                        </td>
+                                        <td
+                                            class="px-3 py-gutter-md align-middle text-right"
+                                        >
+                                            <div
+                                                class="flex flex-col items-end gap-1.5"
+                                            >
+                                                <span
+                                                    class="inline-flex items-center rounded-full border border-outline-variant bg-surface-subtle px-2 py-0.5 font-mono text-mono-md text-on-surface-subtle"
+                                                    data-design-text-token="mono-md"
+                                                    >domain.com/e/frontend-meetup-14</span
+                                                >
+                                                <div
+                                                    class="inline-flex items-center justify-end gap-1.5"
+                                                >
+                                                    <button
+                                                        type="button"
+                                                        data-copy-reg-url="https://domain.com/e/frontend-meetup-14"
+                                                        class="btn-copy-reg inline-flex items-center gap-1 rounded border border-outline-variant bg-surface px-2 py-1 font-label text-label-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        <span
+                                                            class="material-symbols-outlined text-[14px]"
+                                                            aria-hidden="true"
+                                                            >link</span
+                                                        >
+                                                        Copy Link Registrasi
+                                                    </button>
+                                                    <span
+                                                        class="reg-copied-badge hidden inline-flex items-center gap-1 rounded-full border border-success/30 bg-success-container px-2 py-0.5 font-label text-label-sm text-on-success-container"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        <span
+                                                            class="material-symbols-outlined text-[14px]"
+                                                            aria-hidden="true"
+                                                            >check</span
+                                                        >
+                                                        Link Tersalin!
+                                                    </span>
+                                                </div>
+                                                <div
+                                                    class="inline-flex items-center justify-end gap-1"
+                                                >
+                                                    <button
+                                                        type="button"
+                                                        class="rounded border border-outline-variant bg-surface px-2 py-1 font-label text-label-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        Peserta
+                                                    </button>
+                                                    <a
+                                                        href="../qr-checkin-scanner/QrCheckinScanner.html"
+                                                        class="rounded border border-outline-variant bg-surface px-2 py-1 font-label text-label-sm text-primary hover:bg-primary-container"
+                                                        data-design-text-token="label-sm"
+                                                        >Scanner</a
+                                                    >
+                                                    <button
+                                                        type="button"
+                                                        class="rounded border border-outline-variant bg-surface px-2 py-1 font-label text-label-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        Laporan
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        data-edit-event="Frontend Meetup #14"
+                                                        class="btn-edit-event rounded border border-outline-variant bg-surface px-2 py-1 font-label text-label-sm text-on-surface hover:bg-surface-subtle"
+                                                        data-design-text-token="label-sm"
+                                                    >
+                                                        Edit
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+
+        <!-- Create/Edit Event Drawer -->
+        <div
+            id="event-drawer-backdrop"
+            class="hidden fixed inset-0 z-40 bg-on-surface/40 flex justify-end"
+        >
+            <aside
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="drawer-title"
+                class="w-full max-w-lg min-h-[1024px] bg-surface border-l border-outline-variant shadow-sm flex flex-col justify-between overflow-y-auto"
+                data-stitch-vh="min-h-[1024px]===min-h-screen"
+            >
+                <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+                    <header
+                        class="flex items-center justify-between border-b border-outline-variant pb-gutter-md"
+                    >
+                        <h2
+                            id="drawer-title"
+                            class="font-headline text-headline-md text-on-surface"
+                            data-design-text-token="headline-md"
+                        >
+                            Buat Event Baru
+                        </h2>
+                        <button
+                            id="btn-close-drawer"
+                            type="button"
+                            aria-label="Tutup panel"
+                            class="rounded border border-outline-variant p-1.5 text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px]"
+                                aria-hidden="true"
+                                >close</span
+                            >
+                        </button>
+                    </header>
+
+                    <form
+                        id="event-drawer-form"
+                        class="flex flex-col gap-gutter-md"
+                    >
+                        <label class="flex flex-col gap-1.5">
+                            <span
+                                class="font-label text-label-md text-on-surface"
+                                data-design-text-token="label-md"
+                                >Judul Event</span
+                            >
+                            <input
+                                id="drawer-event-title"
+                                type="text"
+                                required
+                                placeholder="Contoh: Indonesia SaaS &amp; Product Summit 2026"
+                                class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                            />
+                        </label>
+
+                        <label class="flex flex-col gap-1.5">
+                            <span
+                                class="font-label text-label-md text-on-surface"
+                                data-design-text-token="label-md"
+                                >Deskripsi</span
+                            >
+                            <textarea
+                                id="drawer-event-desc"
+                                rows="2"
+                                placeholder="Ringkasan acara untuk halaman pendaftaran publik..."
+                                class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                            ></textarea>
+                        </label>
+
+                        <div
+                            class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md"
+                        >
+                            <label class="flex flex-col gap-1.5">
+                                <span
+                                    class="font-label text-label-md text-on-surface"
+                                    data-design-text-token="label-md"
+                                    >Lokasi</span
+                                >
+                                <input
+                                    id="drawer-event-location"
+                                    type="text"
+                                    required
+                                    placeholder="Menara Mandiri, Jakarta"
+                                    class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                />
+                            </label>
+                            <label class="flex flex-col gap-1.5">
+                                <span
+                                    class="font-label text-label-md text-on-surface"
+                                    data-design-text-token="label-md"
+                                    >Tanggal &amp; Waktu</span
+                                >
+                                <input
+                                    id="drawer-event-datetime"
+                                    type="datetime-local"
+                                    required
+                                    value="2026-12-12T09:00"
+                                    class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                />
+                            </label>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-gutter-md">
+                            <label class="flex flex-col gap-1.5">
+                                <span
+                                    class="font-label text-label-md text-on-surface"
+                                    data-design-text-token="label-md"
+                                    >Kuota Peserta</span
+                                >
+                                <input
+                                    id="drawer-event-quota"
+                                    type="number"
+                                    min="1"
+                                    value="100"
+                                    class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                />
+                            </label>
+                            <label class="flex flex-col gap-1.5">
+                                <span
+                                    class="font-label text-label-md text-on-surface"
+                                    data-design-text-token="label-md"
+                                    >Harga Tiket (IDR)</span
+                                >
+                                <input
+                                    id="drawer-event-price"
+                                    type="number"
+                                    min="0"
+                                    value="150000"
+                                    class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                />
+                            </label>
+                        </div>
+
+                        <label class="flex flex-col gap-1.5">
+                            <span
+                                class="font-label text-label-md text-on-surface"
+                                data-design-text-token="label-md"
+                                >Instruksi Pembayaran (Bank / E-Wallet /
+                                QRIS)</span
+                            >
+                            <textarea
+                                id="drawer-event-payment"
+                                rows="3"
+                                class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                            >
+Bank BCA 8830 4912 05 a.n. PT EventHub Kreasi Indonesia | GoPay/OVO 0811 9900 4512 | QRIS ID102033491205</textarea
+                            >
+                        </label>
+
+                        <div
+                            class="flex items-center justify-between rounded-md border border-outline-variant bg-surface-subtle px-gutter-md py-gutter-sm"
+                        >
+                            <div class="flex flex-col">
+                                <span
+                                    class="font-label text-label-md text-on-surface"
+                                    data-design-text-token="label-md"
+                                    >Event Aktif</span
+                                >
+                                <span
+                                    class="font-body text-body-sm text-on-surface-subtle"
+                                    data-design-text-token="body-sm"
+                                    >Tampilkan halaman pendaftaran publik</span
+                                >
+                            </div>
+                            <button
+                                id="drawer-active-toggle"
+                                type="button"
+                                role="switch"
+                                aria-checked="true"
+                                class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-success p-0.5 transition-colors duration-state-change ease-state-change"
+                            >
+                                <span
+                                    class="inline-block h-5 w-5 translate-x-5 rounded-full bg-surface shadow-sm transition-transform duration-state-change ease-state-change"
+                                ></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <footer
+                    class="border-t border-outline-variant bg-surface-subtle px-gutter-lg py-gutter-md flex items-center justify-end gap-gutter-sm"
+                >
+                    <button
+                        id="btn-cancel-drawer"
+                        type="button"
+                        class="rounded border border-outline bg-surface px-4 py-2 font-label text-label-md text-on-surface hover:bg-surface-subtle"
+                    >
+                        Batal
+                    </button>
+                    <button
+                        id="btn-save-drawer"
+                        type="button"
+                        class="rounded bg-primary px-5 py-2 font-label text-label-md text-on-primary hover:bg-primary-hover"
+                    >
+                        Simpan Event
+                    </button>
+                </footer>
+            </aside>
+        </div>
+
+        <script>
+            (function () {
+                document
+                    .querySelectorAll(".event-toggle")
+                    .forEach(function (btn) {
+                        btn.addEventListener("click", function () {
+                            const checked =
+                                btn.getAttribute("aria-checked") === "true";
+                            const next = !checked;
+                            btn.setAttribute(
+                                "aria-checked",
+                                next ? "true" : "false",
+                            );
+                            btn.classList.toggle("bg-success", next);
+                            btn.classList.toggle("bg-outline", !next);
+                            const knob = btn.querySelector("span");
+                            knob.classList.toggle("translate-x-5", next);
+                            knob.classList.toggle("translate-x-0", !next);
+                        });
+                    });
+
+                const backdrop = document.getElementById(
+                    "event-drawer-backdrop",
+                );
+                const drawerTitle = document.getElementById("drawer-title");
+                const titleInput =
+                    document.getElementById("drawer-event-title");
+                const btnCreate = document.getElementById("btn-create-event");
+                const btnClose = document.getElementById("btn-close-drawer");
+                const btnCancel = document.getElementById("btn-cancel-drawer");
+                const btnSave = document.getElementById("btn-save-drawer");
+                const drawerToggle = document.getElementById(
+                    "drawer-active-toggle",
+                );
+
+                function openDrawer(modeTitle, presetName) {
+                    drawerTitle.textContent = modeTitle;
+                    titleInput.value = presetName || "";
+                    backdrop.classList.remove("hidden");
+                }
+
+                function closeDrawer() {
+                    backdrop.classList.add("hidden");
+                }
+
+                btnCreate.addEventListener("click", function () {
+                    openDrawer("Buat Event Baru", "");
+                });
+
+                document
+                    .querySelectorAll(".btn-edit-event")
+                    .forEach(function (btn) {
+                        btn.addEventListener("click", function () {
+                            openDrawer(
+                                "Edit Event",
+                                btn.getAttribute("data-edit-event"),
+                            );
+                        });
+                    });
+
+                [btnClose, btnCancel, btnSave].forEach(function (el) {
+                    el.addEventListener("click", closeDrawer);
+                });
+
+                drawerToggle.addEventListener("click", function () {
+                    const next =
+                        drawerToggle.getAttribute("aria-checked") !== "true";
+                    drawerToggle.setAttribute(
+                        "aria-checked",
+                        next ? "true" : "false",
+                    );
+                    drawerToggle.classList.toggle("bg-success", next);
+                    drawerToggle.classList.toggle("bg-outline", !next);
+                    const knob = drawerToggle.querySelector("span");
+                    knob.classList.toggle("translate-x-5", next);
+                    knob.classList.toggle("translate-x-0", !next);
+                });
+
+                document
+                    .querySelectorAll(".btn-copy-reg")
+                    .forEach(function (btn) {
+                        btn.addEventListener("click", function () {
+                            const url = btn.getAttribute("data-copy-reg-url");
+                            if (
+                                navigator.clipboard &&
+                                navigator.clipboard.writeText
+                            ) {
+                                navigator.clipboard
+                                    .writeText(url)
+                                    .catch(function () {});
+                            }
+                            document
+                                .querySelectorAll(".reg-copied-badge")
+                                .forEach(function (el) {
+                                    el.classList.add("hidden");
+                                });
+                            const badge =
+                                btn.parentElement.querySelector(
+                                    ".reg-copied-badge",
+                                );
+                            if (badge) badge.classList.remove("hidden");
+                        });
+                    });
+            })();
+        </script>
+    </body>
+</html>

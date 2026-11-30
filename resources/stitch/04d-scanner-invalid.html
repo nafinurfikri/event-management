@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>
+            Tiket Tidak Valid — Indonesia SaaS &amp; Product Summit 2026
+        </title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <script id="tailwind-config">
+            /** @type {import('tailwindcss').Config} */
+            globalThis.tailwind = globalThis.tailwind || {};
+            globalThis.tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: "#4F46E5",
+                            "on-primary": "#FFFFFF",
+                            "primary-hover": "#4338CA",
+                            "primary-container": "#EEF2FF",
+                            "on-primary-container": "#312E81",
+                            background: "#F8FAFC",
+                            "on-background": "#0F172A",
+                            surface: "#FFFFFF",
+                            "on-surface": "#0F172A",
+                            "surface-subtle": "#F1F5F9",
+                            "on-surface-subtle": "#475569",
+                            "on-surface-muted": "#64748B",
+                            outline: "#CBD5E1",
+                            "outline-variant": "#E2E8F0",
+                            success: "#10B981",
+                            "on-success": "#002113",
+                            "success-container": "#ECFDF5",
+                            "on-success-container": "#065F46",
+                            warning: "#F59E0B",
+                            "on-warning": "#2A1700",
+                            "warning-container": "#FFFBEB",
+                            "on-warning-container": "#92400E",
+                            error: "#EF4444",
+                            "on-error": "#410004",
+                            "error-container": "#FEF2F2",
+                            "on-error-container": "#991B1B",
+                        },
+                        borderRadius: {
+                            sm: "4px",
+                            DEFAULT: "8px",
+                            md: "12px",
+                            lg: "16px",
+                            xl: "24px",
+                            full: "9999px",
+                        },
+                        spacing: {
+                            "gutter-xs": "4px",
+                            "gutter-sm": "8px",
+                            "gutter-md": "16px",
+                            "gutter-lg": "24px",
+                            "gutter-xl": "32px",
+                            section: "48px",
+                            "page-margin": "24px",
+                        },
+                        fontFamily: {
+                            headline: ['"Inter"', "sans-serif"],
+                            title: ['"Inter"', "sans-serif"],
+                            body: ['"Inter"', "sans-serif"],
+                            label: ['"Inter"', "sans-serif"],
+                            mono: ['"JetBrains Mono"', "monospace"],
+                        },
+                        fontSize: {
+                            "headline-lg": [
+                                "28px",
+                                {
+                                    lineHeight: "36px",
+                                    letterSpacing: "-0.5px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "headline-lg-mobile": [
+                                "24px",
+                                {
+                                    lineHeight: "32px",
+                                    letterSpacing: "-0.25px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "headline-md": [
+                                "22px",
+                                {
+                                    lineHeight: "28px",
+                                    letterSpacing: "-0.25px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "headline-md-mobile": [
+                                "20px",
+                                {
+                                    lineHeight: "26px",
+                                    letterSpacing: "-0.2px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "title-lg": [
+                                "18px",
+                                {
+                                    lineHeight: "26px",
+                                    letterSpacing: "-0.15px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "title-md": [
+                                "16px",
+                                {
+                                    lineHeight: "24px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "body-lg": [
+                                "16px",
+                                {
+                                    lineHeight: "24px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "body-md": [
+                                "14px",
+                                {
+                                    lineHeight: "20px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "body-sm": [
+                                "13px",
+                                {
+                                    lineHeight: "18px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "label-lg": [
+                                "14px",
+                                {
+                                    lineHeight: "20px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "label-md": [
+                                "13px",
+                                {
+                                    lineHeight: "18px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "500",
+                                },
+                            ],
+                            "label-sm": [
+                                "12px",
+                                {
+                                    lineHeight: "16px",
+                                    letterSpacing: "0.1px",
+                                    fontWeight: "500",
+                                },
+                            ],
+                            "mono-md": [
+                                "15px",
+                                {
+                                    lineHeight: "22px",
+                                    letterSpacing: "0.2px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                        },
+                        transitionDuration: {
+                            "state-change": "150ms",
+                            "surface-enter": "200ms",
+                            "surface-exit": "150ms",
+                        },
+                        transitionDelay: {
+                            "state-change": "0ms",
+                            "surface-enter": "0ms",
+                            "surface-exit": "0ms",
+                        },
+                        transitionTimingFunction: {
+                            "state-change": "ease-out",
+                            "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+                            "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+                        },
+                    },
+                },
+            };
+            if (typeof module !== "undefined")
+                module.exports = globalThis.tailwind.config;
+        </script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+            rel="stylesheet"
+        />
+        <style>
+            .material-symbols-outlined,
+            .material-symbols-rounded,
+            .material-symbols-sharp,
+            .material-icons {
+                display: inline-block;
+                width: 1em;
+                height: 1em;
+                line-height: 1 !important;
+                box-sizing: content-box;
+                overflow: hidden;
+                white-space: nowrap;
+                direction: ltr;
+                vertical-align: middle;
+            }
+        </style>
+    </head>
+    <body class="bg-background text-on-background antialiased">
+        <div
+            class="relative min-h-[884px] flex flex-col justify-between overflow-hidden bg-background"
+            data-stitch-vh="min-h-[884px]===min-h-screen"
+        >
+            <!-- Background Scanner Context (Light SaaS Theme) -->
+            <div class="relative flex-1 flex flex-col">
+                <header
+                    class="w-full border-b border-outline-variant bg-surface px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm"
+                >
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                        <span
+                            class="font-title text-title-md text-on-surface truncate"
+                            data-design-text-token="title-md"
+                            >Indonesia SaaS &amp; Product Summit 2026</span
+                        >
+                        <span
+                            class="font-label text-label-sm text-on-surface-subtle"
+                            data-design-text-token="label-sm"
+                            >Gate A — Pintu Utama</span
+                        >
+                    </div>
+                    <span
+                        class="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success-container px-3 py-1 text-on-success-container"
+                    >
+                        <span
+                            class="h-2 w-2 rounded-full bg-success"
+                            aria-hidden="true"
+                        ></span>
+                        <span
+                            class="font-label text-label-sm tabular-nums"
+                            data-design-text-token="label-sm"
+                            >142 / 200 Hadir</span
+                        >
+                    </span>
+                </header>
+
+                <div class="relative flex-1 overflow-hidden p-gutter-md">
+                    <div
+                        class="relative h-full w-full overflow-hidden rounded-lg border border-outline-variant bg-surface"
+                    >
+                        <img
+                            src="https://lh3.googleusercontent.com/aida/ALJJyrD8wsUQcym-SYDtXIbukxSA4WH-W5Zt1y2d_KpMyBJHHrqU09cxWkMlM2ytqeJ1-5kJTz3T4_-yGMZKU-3vQXNxM1PEnSgbikhULuuvqEFJTUH6t4s1hsObatmBdyEniEz6uEgW3qhutqTuDtDA18OVumSO-OW_M10G6Cf6wKYGQ4wPL06RmfHr30j2-qcHM-39oW0KfYjmC_2n5MQuIwRCo99QKNr0yfmzTyZ7OpJiDI3ANzHW_n2XMwmlBSGCdT0"
+                            alt="Kamera pemindai QR Code"
+                            class="absolute inset-0 h-full w-full object-cover opacity-50"
+                        />
+                        <div
+                            class="absolute inset-0 bg-on-surface/40"
+                            aria-hidden="true"
+                        ></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom-Sheet Overlay: Invalid State (Rose Red #EF4444) -->
+            <section
+                role="dialog"
+                aria-modal="true"
+                aria-label="Tiket Tidak Valid atau Tidak Terdaftar"
+                data-component-id="sheet-checkin-invalid"
+                data-component-type="card"
+                data-component-variant="elevated"
+                class="relative z-20 w-full rounded-t-xl border-t-4 border-error bg-surface text-on-surface shadow-sm flex flex-col overflow-hidden"
+            >
+                <!-- Sheet Handle & Rose Red Accent Header -->
+                <div
+                    class="bg-error-container px-gutter-lg pt-gutter-sm pb-gutter-lg flex flex-col items-center text-center gap-gutter-sm border-b border-error/30"
+                >
+                    <div
+                        class="h-1 w-10 rounded-full bg-error/40 mb-gutter-xs"
+                        aria-hidden="true"
+                    ></div>
+                    <div
+                        class="flex h-16 w-16 items-center justify-center rounded-full bg-error shadow-sm"
+                    >
+                        <span
+                            class="material-symbols-outlined text-[34px] text-surface"
+                            aria-hidden="true"
+                            >close</span
+                        >
+                    </div>
+                    <h1
+                        class="font-headline text-headline-md-mobile text-on-error-container tracking-tight text-balance"
+                        data-design-text-token="headline-md-mobile"
+                    >
+                        TIKET TIDAK VALID / TIDAK TERDAFTAR
+                    </h1>
+                </div>
+
+                <!-- Raw Code Preview & Error Subtext -->
+                <div
+                    class="px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md"
+                >
+                    <div
+                        class="rounded-md border border-outline-variant bg-surface-subtle p-gutter-md flex flex-col gap-gutter-sm"
+                    >
+                        <div
+                            class="flex items-center justify-between gap-gutter-sm"
+                        >
+                            <span
+                                class="font-label text-label-sm text-on-surface-subtle"
+                                data-design-text-token="label-sm"
+                                >Kode Terbaca</span
+                            >
+                            <span
+                                class="rounded border border-error/30 bg-error-container px-2 py-0.5 font-mono text-mono-md text-on-error-container tabular-nums"
+                                data-design-text-token="mono-md"
+                                >ERR-9941-XYZ</span
+                            >
+                        </div>
+
+                        <p
+                            class="border-t border-outline-variant pt-gutter-sm font-body text-body-md text-on-surface-subtle text-pretty"
+                            data-design-text-token="body-md"
+                        >
+                            Kode QR tidak ditemukan atau pembayaran belum
+                            di-approve
+                        </p>
+                    </div>
+
+                    <a
+                        href="../qr-checkin-scanner/QrCheckinScanner.html"
+                        data-component-id="button-retry"
+                        data-component-type="button"
+                        data-component-variant="primary"
+                        class="w-full inline-flex items-center justify-center gap-2 rounded bg-on-error-container px-5 py-3.5 text-surface shadow-sm transition-colors duration-state-change ease-state-change hover:bg-on-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error"
+                    >
+                        <span
+                            class="material-symbols-outlined text-[20px]"
+                            aria-hidden="true"
+                            >refresh</span
+                        >
+                        <span
+                            class="font-label text-label-lg"
+                            data-design-text-token="label-lg"
+                            >Coba Lagi</span
+                        >
+                    </a>
+                </div>
+            </section>
+        </div>
+    </body>
+</html>

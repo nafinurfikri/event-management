@@ -1,0 +1,1175 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Verifikasi Pembayaran — Event Check-in Admin</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <script id="tailwind-config">
+            /** @type {import('tailwindcss').Config} */
+            globalThis.tailwind = globalThis.tailwind || {};
+            globalThis.tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: "#4F46E5",
+                            "on-primary": "#FFFFFF",
+                            "primary-hover": "#4338CA",
+                            "primary-container": "#EEF2FF",
+                            "on-primary-container": "#312E81",
+                            background: "#F8FAFC",
+                            "on-background": "#0F172A",
+                            surface: "#FFFFFF",
+                            "on-surface": "#0F172A",
+                            "surface-subtle": "#F1F5F9",
+                            "on-surface-subtle": "#475569",
+                            "on-surface-muted": "#64748B",
+                            outline: "#CBD5E1",
+                            "outline-variant": "#E2E8F0",
+                            success: "#10B981",
+                            "on-success": "#002113",
+                            "success-container": "#ECFDF5",
+                            "on-success-container": "#065F46",
+                            warning: "#F59E0B",
+                            "on-warning": "#2A1700",
+                            "warning-container": "#FFFBEB",
+                            "on-warning-container": "#92400E",
+                            error: "#EF4444",
+                            "on-error": "#410004",
+                            "error-container": "#FEF2F2",
+                            "on-error-container": "#991B1B",
+                        },
+                        borderRadius: {
+                            sm: "4px",
+                            DEFAULT: "8px",
+                            md: "12px",
+                            lg: "16px",
+                            xl: "24px",
+                            full: "9999px",
+                        },
+                        spacing: {
+                            "gutter-xs": "4px",
+                            "gutter-sm": "8px",
+                            "gutter-md": "16px",
+                            "gutter-lg": "24px",
+                            "gutter-xl": "32px",
+                            section: "48px",
+                            "page-margin": "24px",
+                        },
+                        fontFamily: {
+                            headline: ['"Inter"', "sans-serif"],
+                            title: ['"Inter"', "sans-serif"],
+                            body: ['"Inter"', "sans-serif"],
+                            label: ['"Inter"', "sans-serif"],
+                            mono: ['"JetBrains Mono"', "monospace"],
+                        },
+                        fontSize: {
+                            "headline-lg": [
+                                "28px",
+                                {
+                                    lineHeight: "36px",
+                                    letterSpacing: "-0.5px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "headline-lg-mobile": [
+                                "24px",
+                                {
+                                    lineHeight: "32px",
+                                    letterSpacing: "-0.25px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "headline-md": [
+                                "22px",
+                                {
+                                    lineHeight: "28px",
+                                    letterSpacing: "-0.25px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "headline-md-mobile": [
+                                "20px",
+                                {
+                                    lineHeight: "26px",
+                                    letterSpacing: "-0.2px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "title-lg": [
+                                "18px",
+                                {
+                                    lineHeight: "26px",
+                                    letterSpacing: "-0.15px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "title-md": [
+                                "16px",
+                                {
+                                    lineHeight: "24px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "body-lg": [
+                                "16px",
+                                {
+                                    lineHeight: "24px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "body-md": [
+                                "14px",
+                                {
+                                    lineHeight: "20px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "body-sm": [
+                                "13px",
+                                {
+                                    lineHeight: "18px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "label-lg": [
+                                "14px",
+                                {
+                                    lineHeight: "20px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "label-md": [
+                                "13px",
+                                {
+                                    lineHeight: "18px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "500",
+                                },
+                            ],
+                            "label-sm": [
+                                "12px",
+                                {
+                                    lineHeight: "16px",
+                                    letterSpacing: "0.1px",
+                                    fontWeight: "500",
+                                },
+                            ],
+                            "mono-md": [
+                                "15px",
+                                {
+                                    lineHeight: "22px",
+                                    letterSpacing: "0.2px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                        },
+                        transitionDuration: {
+                            "state-change": "150ms",
+                            "surface-enter": "200ms",
+                            "surface-exit": "150ms",
+                        },
+                        transitionDelay: {
+                            "state-change": "0ms",
+                            "surface-enter": "0ms",
+                            "surface-exit": "0ms",
+                        },
+                        transitionTimingFunction: {
+                            "state-change": "ease-out",
+                            "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+                            "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+                        },
+                    },
+                },
+            };
+            if (typeof module !== "undefined")
+                module.exports = globalThis.tailwind.config;
+        </script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+            rel="stylesheet"
+        />
+        <style>
+            .material-symbols-outlined,
+            .material-symbols-rounded,
+            .material-symbols-sharp,
+            .material-icons {
+                display: inline-block;
+                width: 1em;
+                height: 1em;
+                line-height: 1 !important;
+                box-sizing: content-box;
+                overflow: hidden;
+                white-space: nowrap;
+                direction: ltr;
+                vertical-align: middle;
+            }
+        </style>
+    </head>
+    <body class="bg-background text-on-background antialiased">
+        <div
+            class="min-h-[1024px] flex bg-background"
+            data-stitch-vh="min-h-[1024px]===min-h-screen"
+        >
+            <!-- Fixed Left Sidebar (Shell Parity) -->
+            <aside
+                class="w-56 shrink-0 min-h-[1024px] border-r border-outline-variant bg-surface flex flex-col justify-between"
+                data-stitch-vh="min-h-[1024px]===min-h-screen"
+            >
+                <div class="flex flex-col">
+                    <div
+                        class="h-16 px-gutter-md border-b border-outline-variant flex items-center gap-gutter-sm"
+                    >
+                        <div
+                            class="flex h-9 w-9 items-center justify-center rounded bg-primary text-on-primary shrink-0"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px]"
+                                aria-hidden="true"
+                                >qr_code_2</span
+                            >
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                            <span
+                                class="font-title text-title-md text-on-surface truncate"
+                                data-design-text-token="title-md"
+                                >EventHub</span
+                            >
+                            <span
+                                class="font-label text-label-sm text-on-surface-muted"
+                                data-design-text-token="label-sm"
+                                >Admin Panel</span
+                            >
+                        </div>
+                    </div>
+
+                    <nav
+                        aria-label="Navigasi Admin"
+                        class="p-3 flex flex-col gap-1"
+                    >
+                        <a
+                            href="../admin-event-management/AdminEventManagement.html"
+                            class="flex items-center gap-gutter-sm rounded px-3 py-2.5 text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change font-label text-label-md"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px] shrink-0"
+                                aria-hidden="true"
+                                >event</span
+                            >
+                            <span data-design-text-token="label-md"
+                                >Dashboard Event</span
+                            >
+                        </a>
+
+                        <a
+                            href="#"
+                            aria-current="page"
+                            class="flex items-center gap-gutter-sm rounded bg-primary-container px-3 py-2.5 text-on-primary-container font-label text-label-md"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px] text-primary shrink-0"
+                                aria-hidden="true"
+                                >receipt_long</span
+                            >
+                            <span
+                                class="truncate"
+                                data-design-text-token="label-md"
+                                >Verifikasi Pembayaran</span
+                            >
+                        </a>
+
+                        <a
+                            href="../qr-checkin-scanner/QrCheckinScanner.html"
+                            class="flex items-center gap-gutter-sm rounded px-3 py-2.5 text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change font-label text-label-md"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px] shrink-0"
+                                aria-hidden="true"
+                                >qr_code_scanner</span
+                            >
+                            <span data-design-text-token="label-md"
+                                >Link Scanner</span
+                            >
+                        </a>
+
+                        <a
+                            href="#"
+                            class="flex items-center gap-gutter-sm rounded px-3 py-2.5 text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change font-label text-label-md"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px] shrink-0"
+                                aria-hidden="true"
+                                >bar_chart</span
+                            >
+                            <span data-design-text-token="label-md"
+                                >Laporan Kehadiran</span
+                            >
+                        </a>
+                    </nav>
+                </div>
+
+                <div class="p-3 border-t border-outline-variant">
+                    <div
+                        class="rounded-md bg-surface-subtle border border-outline-variant p-gutter-sm flex items-center gap-gutter-sm"
+                    >
+                        <span
+                            class="material-symbols-outlined text-[18px] text-primary shrink-0"
+                            aria-hidden="true"
+                            >verified_user</span
+                        >
+                        <span
+                            class="font-body text-body-sm text-on-surface-subtle"
+                            data-design-text-token="body-sm"
+                            >Admin Aktif</span
+                        >
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Column -->
+            <div class="flex-1 min-w-0 flex flex-col">
+                <!-- Top Header Bar (Shell Parity) -->
+                <header
+                    class="h-16 border-b border-outline-variant bg-surface px-gutter-lg flex items-center justify-between gap-gutter-md"
+                >
+                    <div class="flex items-center gap-gutter-sm">
+                        <span
+                            class="font-body text-body-md text-on-surface-muted"
+                            data-design-text-token="body-md"
+                            >Panel Kontrol Penyelenggara</span
+                        >
+                    </div>
+
+                    <div class="flex items-center gap-gutter-md">
+                        <div class="flex items-center gap-gutter-sm">
+                            <div
+                                class="flex h-9 w-9 items-center justify-center rounded-full bg-primary-container text-on-primary-container font-label text-label-md"
+                                data-design-text-token="label-md"
+                            >
+                                RA
+                            </div>
+                            <div class="flex flex-col">
+                                <span
+                                    class="font-label text-label-md text-on-surface"
+                                    data-design-text-token="label-md"
+                                    >Raka Pratama</span
+                                >
+                                <span
+                                    class="font-body text-body-sm text-on-surface-muted"
+                                    data-design-text-token="body-sm"
+                                    >admin@eventhub.id</span
+                                >
+                            </div>
+                        </div>
+
+                        <a
+                            href="../admin-login/AdminLogin.html"
+                            class="inline-flex items-center gap-1.5 rounded border border-outline-variant bg-surface px-3 py-1.5 font-label text-label-md text-on-surface-subtle transition-colors duration-state-change ease-state-change hover:bg-surface-subtle hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[18px]"
+                                aria-hidden="true"
+                                >logout</span
+                            >
+                            <span data-design-text-token="label-md"
+                                >Logout</span
+                            >
+                        </a>
+                    </div>
+                </header>
+
+                <!-- Main Content -->
+                <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+                    <!-- Page Heading -->
+                    <div class="flex flex-col gap-1">
+                        <h1
+                            class="font-headline text-headline-lg text-on-surface"
+                            data-design-text-token="headline-lg"
+                        >
+                            Verifikasi Pembayaran &amp; Peserta
+                        </h1>
+                        <p
+                            class="font-body text-body-md text-on-surface-muted"
+                            data-design-text-token="body-md"
+                        >
+                            Indonesia SaaS &amp; Product Summit 2026 · Periksa
+                            bukti transfer sebelum menerbitkan e-tiket QR Code.
+                        </p>
+                    </div>
+
+                    <!-- Top KPI Row: 4 Summary Cards -->
+                    <section
+                        aria-label="Ringkasan Kuota dan Verifikasi"
+                        class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch"
+                    >
+                        <article
+                            data-component-id="kpi-card-1"
+                            data-component-type="card"
+                            data-component-variant="elevated"
+                            class="h-full rounded-lg border border-outline-variant bg-surface p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm"
+                        >
+                            <div
+                                class="flex items-center justify-between gap-2"
+                            >
+                                <span
+                                    class="font-label text-label-sm text-on-surface-muted"
+                                    data-design-text-token="label-sm"
+                                    >Total Kuota</span
+                                >
+                                <span
+                                    class="material-symbols-outlined text-[20px] text-primary"
+                                    aria-hidden="true"
+                                    >groups</span
+                                >
+                            </div>
+                            <span
+                                class="font-headline text-headline-lg text-on-surface tabular-nums"
+                                data-design-text-token="headline-lg"
+                                >100</span
+                            >
+                        </article>
+
+                        <article
+                            data-component-id="kpi-card-2"
+                            data-component-type="card"
+                            data-component-variant="elevated"
+                            class="h-full rounded-lg border border-warning/40 bg-surface p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm"
+                        >
+                            <div
+                                class="flex items-center justify-between gap-2"
+                            >
+                                <span
+                                    class="font-label text-label-sm text-on-warning-container"
+                                    data-design-text-token="label-sm"
+                                    >Menunggu Verifikasi</span
+                                >
+                                <span
+                                    class="material-symbols-outlined text-[20px] text-warning"
+                                    aria-hidden="true"
+                                    >hourglass_top</span
+                                >
+                            </div>
+                            <span
+                                class="font-headline text-headline-lg text-on-warning-container tabular-nums"
+                                data-design-text-token="headline-lg"
+                                >12</span
+                            >
+                        </article>
+
+                        <article
+                            data-component-id="kpi-card-3"
+                            data-component-type="card"
+                            data-component-variant="elevated"
+                            class="h-full rounded-lg border border-success/40 bg-surface p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm"
+                        >
+                            <div
+                                class="flex items-center justify-between gap-2"
+                            >
+                                <span
+                                    class="font-label text-label-sm text-on-success-container"
+                                    data-design-text-token="label-sm"
+                                    >Pembayaran Approved</span
+                                >
+                                <span
+                                    class="material-symbols-outlined text-[20px] text-success"
+                                    aria-hidden="true"
+                                    >check_circle</span
+                                >
+                            </div>
+                            <span
+                                class="font-headline text-headline-lg text-on-success-container tabular-nums"
+                                data-design-text-token="headline-lg"
+                                >65</span
+                            >
+                        </article>
+
+                        <article
+                            data-component-id="kpi-card-4"
+                            data-component-type="card"
+                            data-component-variant="elevated"
+                            class="h-full rounded-lg border border-error/40 bg-surface p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm"
+                        >
+                            <div
+                                class="flex items-center justify-between gap-2"
+                            >
+                                <span
+                                    class="font-label text-label-sm text-on-error-container"
+                                    data-design-text-token="label-sm"
+                                    >Pembayaran Rejected</span
+                                >
+                                <span
+                                    class="material-symbols-outlined text-[20px] text-error"
+                                    aria-hidden="true"
+                                    >cancel</span
+                                >
+                            </div>
+                            <span
+                                class="font-headline text-headline-lg text-on-error-container tabular-nums"
+                                data-design-text-token="headline-lg"
+                                >3</span
+                            >
+                        </article>
+                    </section>
+
+                    <!-- Filter & Data Table Card -->
+                    <section
+                        aria-label="Tabel Verifikasi Peserta"
+                        data-component-id="card-verification-table"
+                        data-component-type="card"
+                        data-component-variant="elevated"
+                        class="rounded-lg border border-outline-variant bg-surface shadow-sm overflow-hidden flex flex-col"
+                    >
+                        <!-- Filter Tabs & Search Bar -->
+                        <div
+                            class="p-gutter-md border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md"
+                        >
+                            <div
+                                role="tablist"
+                                aria-label="Filter Status Pembayaran"
+                                class="inline-flex items-center gap-1 rounded-md border border-outline-variant bg-surface-subtle p-1"
+                            >
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    aria-selected="true"
+                                    data-filter="all"
+                                    class="filter-tab rounded px-3 py-1.5 font-label text-label-sm bg-surface text-on-surface shadow-sm"
+                                >
+                                    Semua
+                                </button>
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    aria-selected="false"
+                                    data-filter="pending"
+                                    class="filter-tab rounded px-3 py-1.5 font-label text-label-sm text-on-surface-subtle hover:text-on-surface"
+                                >
+                                    Pending
+                                </button>
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    aria-selected="false"
+                                    data-filter="approved"
+                                    class="filter-tab rounded px-3 py-1.5 font-label text-label-sm text-on-surface-subtle hover:text-on-surface"
+                                >
+                                    Approved
+                                </button>
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    aria-selected="false"
+                                    data-filter="rejected"
+                                    class="filter-tab rounded px-3 py-1.5 font-label text-label-sm text-on-surface-subtle hover:text-on-surface"
+                                >
+                                    Rejected
+                                </button>
+                            </div>
+
+                            <div class="relative w-72">
+                                <span
+                                    class="material-symbols-outlined pointer-events-none absolute left-3 top-2.5 text-[18px] text-on-surface-muted"
+                                    aria-hidden="true"
+                                    >search</span
+                                >
+                                <input
+                                    id="search-participant"
+                                    type="search"
+                                    placeholder="Cari nama, email, atau kode tiket..."
+                                    class="w-full rounded border border-outline bg-surface py-2 pl-9 pr-3 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                />
+                            </div>
+                        </div>
+
+                        <!-- Data Table -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr
+                                        class="border-b border-outline-variant bg-surface-subtle"
+                                    >
+                                        <th
+                                            scope="col"
+                                            class="px-3 py-3 font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Peserta
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-3 py-3 font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Bukti Bayar
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-3 py-3 font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Status
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-3 py-3 font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Kode Tiket
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-3 py-3 font-label text-label-sm text-on-surface-subtle"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Email Terkirim
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="px-3 py-3 font-label text-label-sm text-on-surface-subtle text-right"
+                                            data-design-text-token="label-sm"
+                                        >
+                                            Aksi
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody
+                                    id="participant-tbody"
+                                    class="divide-y divide-outline-variant"
+                                >
+                                    <!-- Row 1: Pending -->
+                                    <tr
+                                        data-status="pending"
+                                        class="participant-row hover:bg-surface-subtle/50"
+                                    >
+                                        <td class="px-3 py-3 align-middle">
+                                            <div class="flex flex-col">
+                                                <span
+                                                    class="font-label text-label-md text-on-surface"
+                                                    data-design-text-token="label-md"
+                                                    >Nadya Putri Pratama</span
+                                                >
+                                                <span
+                                                    class="font-body text-body-sm text-on-surface-muted"
+                                                    data-design-text-token="body-sm"
+                                                    >nadya.putri@perusahaan.id ·
+                                                    0812-3456-7890</span
+                                                >
+                                            </div>
+                                        </td>
+                                        <td class="px-3 py-3 align-middle">
+                                            <button
+                                                type="button"
+                                                data-review-name="Nadya Putri Pratama"
+                                                data-review-email="nadya.putri@perusahaan.id"
+                                                class="btn-lihat-bukti inline-flex items-center gap-1 rounded border border-outline-variant bg-surface px-2.5 py-1.5 font-label text-label-sm text-primary hover:bg-primary-container"
+                                                data-design-text-token="label-sm"
+                                            >
+                                                <span
+                                                    class="material-symbols-outlined text-[16px]"
+                                                    aria-hidden="true"
+                                                    >visibility</span
+                                                >
+                                                Lihat Bukti
+                                            </button>
+                                        </td>
+                                        <td class="px-3 py-3 align-middle">
+                                            <span
+                                                class="inline-flex items-center gap-1.5 rounded-full border border-warning/30 bg-warning-container px-2.5 py-0.5 font-label text-label-sm text-on-warning-container"
+                                                data-design-text-token="label-sm"
+                                            >
+                                                <span
+                                                    class="h-1.5 w-1.5 rounded-full bg-warning"
+                                                    aria-hidden="true"
+                                                ></span>
+                                                Pending
+                                            </span>
+                                        </td>
+                                        <td class="px-3 py-3 align-middle">
+                                            <span
+                                                class="font-mono text-mono-md text-on-surface-muted"
+                                                data-design-text-token="mono-md"
+                                                >-</span
+                                            >
+                                        </td>
+                                        <td class="px-3 py-3 align-middle">
+                                            <span
+                                                class="font-body text-body-sm text-on-surface-muted"
+                                                data-design-text-token="body-sm"
+                                                >-</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-3 py-3 align-middle text-right"
+                                        >
+                                            <div
+                                                class="inline-flex items-center gap-1.5"
+                                            >
+                                                <button
+                                                    type="button"
+                                                    class="rounded border border-success/40 bg-success-container px-2.5 py-1 font-label text-label-sm text-on-success-container hover:bg-success/20"
+                                                    data-design-text-token="label-sm"
+                                                >
+                                                    Approve
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    class="rounded border border-error/40 bg-error-container px-2.5 py-1 font-label text-label-sm text-on-error-container hover:bg-error/20"
+                                                    data-design-text-token="label-sm"
+                                                >
+                                                    Reject
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Row 2: Approved -->
+                                    <tr
+                                        data-status="approved"
+                                        class="participant-row hover:bg-surface-subtle/50"
+                                    >
+                                        <td class="px-3 py-3 align-middle">
+                                            <div class="flex flex-col">
+                                                <span
+                                                    class="font-label text-label-md text-on-surface"
+                                                    data-design-text-token="label-md"
+                                                    >Nafi Nur Fikri</span
+                                                >
+                                                <span
+                                                    class="font-body text-body-sm text-on-surface-muted"
+                                                    data-design-text-token="body-sm"
+                                                    >nafi.fikri@gmail.com ·
+                                                    0813-9012-4411</span
+                                                >
+                                            </div>
+                                        </td>
+                                        <td class="px-3 py-3 align-middle">
+                                            <button
+                                                type="button"
+                                                data-review-name="Nafi Nur Fikri"
+                                                data-review-email="nafi.fikri@gmail.com"
+                                                class="btn-lihat-bukti inline-flex items-center gap-1 rounded border border-outline-variant bg-surface px-2.5 py-1.5 font-label text-label-sm text-primary hover:bg-primary-container"
+                                                data-design-text-token="label-sm"
+                                            >
+                                                <span
+                                                    class="material-symbols-outlined text-[16px]"
+                                                    aria-hidden="true"
+                                                    >visibility</span
+                                                >
+                                                Lihat Bukti
+                                            </button>
+                                        </td>
+                                        <td class="px-3 py-3 align-middle">
+                                            <span
+                                                class="inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success-container px-2.5 py-0.5 font-label text-label-sm text-on-success-container"
+                                                data-design-text-token="label-sm"
+                                            >
+                                                <span
+                                                    class="h-1.5 w-1.5 rounded-full bg-success"
+                                                    aria-hidden="true"
+                                                ></span>
+                                                Approved
+                                            </span>
+                                        </td>
+                                        <td class="px-3 py-3 align-middle">
+                                            <span
+                                                class="font-mono text-mono-md text-on-surface tabular-nums"
+                                                data-design-text-token="mono-md"
+                                                >A8F9K2M10PQR</span
+                                            >
+                                        </td>
+                                        <td class="px-3 py-3 align-middle">
+                                            <span
+                                                class="font-body text-body-sm text-on-surface-subtle tabular-nums"
+                                                data-design-text-token="body-sm"
+                                                >27 Nov, 08:42 WIB</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-3 py-3 align-middle text-right"
+                                        >
+                                            <div
+                                                class="inline-flex items-center gap-1.5"
+                                            >
+                                                <button
+                                                    type="button"
+                                                    class="rounded border border-outline-variant bg-surface-subtle px-2.5 py-1 font-label text-label-sm text-on-surface-subtle cursor-not-allowed"
+                                                    disabled
+                                                    data-design-text-token="label-sm"
+                                                >
+                                                    Approve
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    class="rounded border border-error/40 bg-error-container px-2.5 py-1 font-label text-label-sm text-on-error-container hover:bg-error/20"
+                                                    data-design-text-token="label-sm"
+                                                >
+                                                    Reject
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Row 3: Rejected -->
+                                    <tr
+                                        data-status="rejected"
+                                        class="participant-row hover:bg-surface-subtle/50"
+                                    >
+                                        <td class="px-3 py-3 align-middle">
+                                            <div class="flex flex-col">
+                                                <span
+                                                    class="font-label text-label-md text-on-surface"
+                                                    data-design-text-token="label-md"
+                                                    >Dimas Wijaya</span
+                                                >
+                                                <span
+                                                    class="font-body text-body-sm text-on-surface-muted"
+                                                    data-design-text-token="body-sm"
+                                                    >dimas.wijaya@yahoo.co.id ·
+                                                    0857-2231-9800</span
+                                                >
+                                            </div>
+                                        </td>
+                                        <td class="px-3 py-3 align-middle">
+                                            <button
+                                                type="button"
+                                                data-review-name="Dimas Wijaya"
+                                                data-review-email="dimas.wijaya@yahoo.co.id"
+                                                class="btn-lihat-bukti inline-flex items-center gap-1 rounded border border-outline-variant bg-surface px-2.5 py-1.5 font-label text-label-sm text-primary hover:bg-primary-container"
+                                                data-design-text-token="label-sm"
+                                            >
+                                                <span
+                                                    class="material-symbols-outlined text-[16px]"
+                                                    aria-hidden="true"
+                                                    >visibility</span
+                                                >
+                                                Lihat Bukti
+                                            </button>
+                                        </td>
+                                        <td class="px-3 py-3 align-middle">
+                                            <span
+                                                class="inline-flex items-center gap-1.5 rounded-full border border-error/30 bg-error-container px-2.5 py-0.5 font-label text-label-sm text-on-error-container"
+                                                data-design-text-token="label-sm"
+                                            >
+                                                <span
+                                                    class="h-1.5 w-1.5 rounded-full bg-error"
+                                                    aria-hidden="true"
+                                                ></span>
+                                                Rejected
+                                            </span>
+                                        </td>
+                                        <td class="px-3 py-3 align-middle">
+                                            <span
+                                                class="font-mono text-mono-md text-on-surface-muted"
+                                                data-design-text-token="mono-md"
+                                                >-</span
+                                            >
+                                        </td>
+                                        <td class="px-3 py-3 align-middle">
+                                            <span
+                                                class="font-body text-body-sm text-on-surface-subtle tabular-nums"
+                                                data-design-text-token="body-sm"
+                                                >27 Nov, 08:15 WIB</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-3 py-3 align-middle text-right"
+                                        >
+                                            <div
+                                                class="inline-flex items-center gap-1.5"
+                                            >
+                                                <button
+                                                    type="button"
+                                                    class="rounded border border-success/40 bg-success-container px-2.5 py-1 font-label text-label-sm text-on-success-container hover:bg-success/20"
+                                                    data-design-text-token="label-sm"
+                                                >
+                                                    Approve
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    class="rounded border border-outline-variant bg-surface-subtle px-2.5 py-1 font-label text-label-sm text-on-surface-subtle cursor-not-allowed"
+                                                    disabled
+                                                    data-design-text-token="label-sm"
+                                                >
+                                                    Reject
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+
+        <!-- Interactive Payment Proof Verification Modal -->
+        <div
+            id="review-modal-backdrop"
+            class="hidden fixed inset-0 z-40 bg-on-surface/50 flex items-center justify-center p-gutter-lg"
+        >
+            <div
+                role="dialog"
+                aria-modal="true"
+                aria-label="Verifikasi Bukti Pembayaran"
+                class="w-full max-w-4xl rounded-lg border border-outline-variant bg-surface shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-12"
+            >
+                <!-- Left: Receipt Preview with Zoom -->
+                <div
+                    class="md:col-span-6 bg-surface-subtle border-r border-outline-variant p-gutter-md flex flex-col gap-gutter-sm"
+                >
+                    <div class="flex items-center justify-between">
+                        <span
+                            class="font-label text-label-sm text-on-surface-subtle"
+                            data-design-text-token="label-sm"
+                            >Pratinjau Bukti Transfer</span
+                        >
+                        <div
+                            class="inline-flex items-center gap-1 rounded border border-outline-variant bg-surface px-1.5 py-1"
+                        >
+                            <button
+                                id="zoom-out-btn"
+                                type="button"
+                                aria-label="Perkecil"
+                                class="rounded p-1 text-on-surface-subtle hover:bg-surface-subtle"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[16px]"
+                                    >remove</span
+                                >
+                            </button>
+                            <span
+                                id="zoom-level"
+                                class="font-label text-label-sm text-on-surface px-1.5 tabular-nums"
+                                >100%</span
+                            >
+                            <button
+                                id="zoom-in-btn"
+                                type="button"
+                                aria-label="Perbesar"
+                                class="rounded p-1 text-on-surface-subtle hover:bg-surface-subtle"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[16px]"
+                                    >add</span
+                                >
+                            </button>
+                        </div>
+                    </div>
+                    <div
+                        class="flex-1 overflow-hidden rounded border border-outline-variant bg-surface flex items-center justify-center p-gutter-sm"
+                    >
+                        <img
+                            id="modal-receipt-img"
+                            src="https://lh3.googleusercontent.com/aida/ALJJyrCw7TcjvnC6GSkG8-CJI4chaYPwWoOXWTXzuzAx85wpgXzaGB-kKzxB9IxRpMA47pA2fxf-d0j7o6WuYS0BpM5ywdFmtGN3ZIqtR9zpIMxZsDrho3cIbXU84naIiBo3232pSE6pfdlHyXuI8vbV0PkTAPtMXFzrvTwwV6G_sOoTWpxOv3XRpgFGBhEaEkTcML9TywnNN0gHNgH8ZCXkOr3zXQBmWfs_wbQrQvjfLGU5oYOT31j0PGmw7LBiczIv0A"
+                            alt="Bukti transfer Bank BCA"
+                            class="max-h-96 w-auto object-contain transition-transform duration-state-change ease-state-change"
+                        />
+                    </div>
+                </div>
+
+                <!-- Right: Participant Details & Decision Controls -->
+                <div
+                    class="md:col-span-6 p-gutter-lg flex flex-col justify-between gap-gutter-md"
+                >
+                    <div class="flex flex-col gap-gutter-md">
+                        <div
+                            class="flex items-start justify-between gap-2 border-b border-outline-variant pb-gutter-sm"
+                        >
+                            <div class="flex flex-col">
+                                <h2
+                                    id="modal-participant-name"
+                                    class="font-headline text-headline-md text-on-surface"
+                                    data-design-text-token="headline-md"
+                                >
+                                    Nadya Putri Pratama
+                                </h2>
+                                <span
+                                    id="modal-participant-email"
+                                    class="font-body text-body-sm text-on-surface-muted"
+                                    data-design-text-token="body-sm"
+                                    >nadya.putri@perusahaan.id</span
+                                >
+                            </div>
+                            <button
+                                id="close-review-modal"
+                                type="button"
+                                aria-label="Tutup modal"
+                                class="rounded border border-outline-variant p-1.5 text-on-surface-subtle hover:bg-surface-subtle"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[18px]"
+                                    >close</span
+                                >
+                            </button>
+                        </div>
+
+                        <div
+                            class="rounded-md border border-outline-variant bg-surface-subtle p-gutter-sm flex items-center justify-between"
+                        >
+                            <span
+                                class="font-label text-label-sm text-on-surface-subtle"
+                                >Nominal Tiket</span
+                            >
+                            <span
+                                class="font-title text-title-md text-on-surface tabular-nums"
+                                >Rp 150.000</span
+                            >
+                        </div>
+
+                        <label class="flex flex-col gap-1.5">
+                            <span
+                                class="font-label text-label-sm text-on-surface"
+                                data-design-text-token="label-sm"
+                                >Alasan Penolakan (dikirim via email)</span
+                            >
+                            <textarea
+                                rows="3"
+                                placeholder="Opsional — diisi jika pembayaran ditolak (mis. nominal tidak sesuai atau bukti buram)"
+                                class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                            ></textarea>
+                        </label>
+                    </div>
+
+                    <div
+                        class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant"
+                    >
+                        <button
+                            type="button"
+                            class="modal-action-close w-full inline-flex items-center justify-center gap-2 rounded bg-on-success-container px-4 py-3 text-surface font-label text-label-md hover:opacity-90"
+                        >
+                            <span class="material-symbols-outlined text-[18px]"
+                                >check_circle</span
+                            >
+                            Approve &amp; Kirim Tiket QR
+                        </button>
+                        <button
+                            type="button"
+                            class="modal-action-close w-full inline-flex items-center justify-center gap-2 rounded bg-on-error-container px-4 py-2.5 text-surface font-label text-label-md hover:opacity-90"
+                        >
+                            <span class="material-symbols-outlined text-[18px]"
+                                >cancel</span
+                            >
+                            Reject Pembayaran
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            (function () {
+                const tabs = document.querySelectorAll(".filter-tab");
+                const rows = document.querySelectorAll(".participant-row");
+                const searchInput =
+                    document.getElementById("search-participant");
+                let currentFilter = "all";
+
+                function applyFilters() {
+                    const q = searchInput.value.trim().toLowerCase();
+                    rows.forEach(function (row) {
+                        const status = row.getAttribute("data-status");
+                        const matchesStatus =
+                            currentFilter === "all" || status === currentFilter;
+                        const matchesQuery =
+                            !q || row.textContent.toLowerCase().includes(q);
+                        row.classList.toggle(
+                            "hidden",
+                            !(matchesStatus && matchesQuery),
+                        );
+                    });
+                }
+
+                tabs.forEach(function (tab) {
+                    tab.addEventListener("click", function () {
+                        currentFilter = tab.getAttribute("data-filter");
+                        tabs.forEach(function (t) {
+                            const active = t === tab;
+                            t.setAttribute(
+                                "aria-selected",
+                                active ? "true" : "false",
+                            );
+                            t.classList.toggle("bg-surface", active);
+                            t.classList.toggle("text-on-surface", active);
+                            t.classList.toggle("shadow-sm", active);
+                            t.classList.toggle(
+                                "text-on-surface-subtle",
+                                !active,
+                            );
+                        });
+                        applyFilters();
+                    });
+                });
+
+                searchInput.addEventListener("input", applyFilters);
+
+                const modal = document.getElementById("review-modal-backdrop");
+                const closeBtn = document.getElementById("close-review-modal");
+                const modalName = document.getElementById(
+                    "modal-participant-name",
+                );
+                const modalEmail = document.getElementById(
+                    "modal-participant-email",
+                );
+                const receiptImg = document.getElementById("modal-receipt-img");
+                const zoomLevelEl = document.getElementById("zoom-level");
+                let zoom = 100;
+
+                document
+                    .querySelectorAll(".btn-lihat-bukti")
+                    .forEach(function (btn) {
+                        btn.addEventListener("click", function () {
+                            modalName.textContent =
+                                btn.getAttribute("data-review-name");
+                            modalEmail.textContent =
+                                btn.getAttribute("data-review-email");
+                            zoom = 100;
+                            receiptImg.style.transform = "scale(1)";
+                            zoomLevelEl.textContent = "100%";
+                            modal.classList.remove("hidden");
+                        });
+                    });
+
+                [closeBtn]
+                    .concat(
+                        Array.from(
+                            document.querySelectorAll(".modal-action-close"),
+                        ),
+                    )
+                    .forEach(function (el) {
+                        el.addEventListener("click", function () {
+                            modal.classList.add("hidden");
+                        });
+                    });
+
+                document
+                    .getElementById("zoom-in-btn")
+                    .addEventListener("click", function () {
+                        if (zoom < 160) zoom += 20;
+                        receiptImg.style.transform =
+                            "scale(" + zoom / 100 + ")";
+                        zoomLevelEl.textContent = zoom + "%";
+                    });
+
+                document
+                    .getElementById("zoom-out-btn")
+                    .addEventListener("click", function () {
+                        if (zoom > 80) zoom -= 20;
+                        receiptImg.style.transform =
+                            "scale(" + zoom / 100 + ")";
+                        zoomLevelEl.textContent = zoom + "%";
+                    });
+            })();
+        </script>
+    </body>
+</html>
