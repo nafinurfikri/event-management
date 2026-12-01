@@ -14,13 +14,13 @@
                 <div id="qr-reader" class="absolute inset-0 h-full w-full"></div>
                 <div class="absolute inset-0 bg-on-surface/20" aria-hidden="true"></div>
 
-                <div class="pointer-events-none relative z-10 h-56 w-56 flex items-center justify-center">
+                {{-- <div class="pointer-events-none relative z-10 h-56 w-56 flex items-center justify-center">
                     <span class="absolute top-0 left-0 h-8 w-8 rounded-tl-md border-t-4 border-l-4 border-success" aria-hidden="true"></span>
                     <span class="absolute top-0 right-0 h-8 w-8 rounded-tr-md border-t-4 border-r-4 border-success" aria-hidden="true"></span>
                     <span class="absolute bottom-0 left-0 h-8 w-8 rounded-bl-md border-b-4 border-l-4 border-success" aria-hidden="true"></span>
                     <span class="absolute bottom-0 right-0 h-8 w-8 rounded-br-md border-b-4 border-r-4 border-success" aria-hidden="true"></span>
                     <div class="w-full h-0.5 bg-success opacity-90" aria-hidden="true"></div>
-                </div>
+                </div> --}}
 
                 <div class="absolute bottom-3 left-3 right-3 z-10 flex justify-center">
                     <div class="inline-flex items-center gap-gutter-xs rounded-full border border-outline-variant bg-surface/95 px-3.5 py-1.5 text-on-surface shadow-sm">

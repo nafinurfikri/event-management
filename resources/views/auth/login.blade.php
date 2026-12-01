@@ -64,7 +64,7 @@
                             autocomplete="email"
                             required
                             value="{{ old('email') }}"
-                            placeholder="admin@eventapp.test"
+                            placeholder="Masukkan alamat email anda"
                             aria-invalid="{{ $errors->has('email') ? 'true' : 'false' }}"
                             class="w-full rounded border border-outline bg-surface py-2.5 pl-10 pr-3.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted transition-colors duration-state-change ease-state-change focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                         />
@@ -108,7 +108,7 @@
                             type="password"
                             autocomplete="current-password"
                             required
-                            placeholder="••••••••••••"
+                            placeholder="Masukkan password anda"
                             class="w-full rounded border border-outline bg-surface py-2.5 pl-10 pr-10 font-body text-body-md text-on-surface placeholder:text-on-surface-muted transition-colors duration-state-change ease-state-change focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                         />
                         <button

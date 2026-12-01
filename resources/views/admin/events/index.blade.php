@@ -122,7 +122,7 @@
                                         <button
                                             type="submit"
                                             aria-label="Hapus {{ $event->title }}"
-                                            class="inline-flex h-8 w-8 items-center justify-center rounded border border-outline-variant bg-surface text-on-surface-subtle transition-colors duration-state-change ease-state-change hover:border-error/40 hover:bg-error-container hover:text-on-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error"
+                                            class="cursor-pointer inline-flex h-8 w-8 items-center justify-center rounded border border-outline-variant bg-surface text-on-surface-subtle transition-colors duration-state-change ease-state-change hover:border-error/40 hover:bg-error-container hover:text-on-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error"
                                         >
                                             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
                                         </button>
@@ -173,12 +173,15 @@
 
                             document.querySelectorAll('.copied-badge').forEach(function (badge) {
                                 badge.classList.add('hidden');
+                                badge.classList.remove('inline-flex');
                             });
                             const badge = button.parentElement.querySelector('.copied-badge');
                             if (badge) {
                                 badge.classList.remove('hidden');
+                                badge.classList.add('inline-flex');
                                 window.setTimeout(function () {
                                     badge.classList.add('hidden');
+                                    badge.classList.remove('inline-flex');
                                 }, 1800);
                             }
                         } catch (error) {

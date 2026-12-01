@@ -274,12 +274,15 @@
 
                             document.querySelectorAll('.copied-badge').forEach(function (badge) {
                                 badge.classList.add('hidden');
+                                badge.classList.remove('inline-flex');
                             });
                             const badge = button.parentElement.querySelector('.copied-badge');
                             if (badge) {
                                 badge.classList.remove('hidden');
+                                badge.classList.add('inline-flex');
                                 window.setTimeout(function () {
                                     badge.classList.add('hidden');
+                                    badge.classList.remove('inline-flex');
                                 }, 1800);
                             }
                         } catch (error) {

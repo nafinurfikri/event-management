@@ -21,7 +21,7 @@
                 required
                 maxlength="255"
                 value="{{ old('title', $event->title ?? '') }}"
-                placeholder="Contoh: Frontend Meetup #14"
+                placeholder="Masukkan nama event"
                 class="w-full rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted transition-colors duration-state-change ease-state-change focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             />
             @error('title')
@@ -52,7 +52,7 @@
                 required
                 maxlength="255"
                 value="{{ old('location', $event->location ?? '') }}"
-                placeholder="Contoh: Aula SMK TI Dwiguna"
+                placeholder="Masukkan lokasi acara"
                 class="w-full rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted transition-colors duration-state-change ease-state-change focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             />
             @error('location')
@@ -103,7 +103,7 @@
                 required
                 min="0"
                 step="1"
-                value="{{ old('price', $event->price ?? 0) }}"
+                placeholder="Masukkan biaya pendaftaran"
                 class="w-full rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface tabular-nums transition-colors duration-state-change ease-state-change focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             />
             @error('price')
@@ -161,7 +161,7 @@
         </a>
         <button
             type="submit"
-            class="inline-flex items-center gap-2 rounded bg-primary px-4 py-2 font-label text-label-md text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            class="cursor-pointer inline-flex items-center gap-2 rounded bg-primary px-4 py-2 font-label text-label-md text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         >
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
             {{ $isEditing ? 'Simpan Perubahan' : 'Buat Event' }}
