@@ -1,11 +1,11 @@
 <x-layouts.public title="Menunggu Verifikasi — {{ $registration['event_title'] ?? $event->title }}">
-    <main class="w-full max-w-lg">
+    <main class="mx-auto flex w-full max-w-lg flex-1 items-center justify-center">
         <section
             aria-label="Konfirmasi Pendaftaran Menunggu Verifikasi"
             data-component-id="card-pending-status"
             data-component-type="card"
             data-component-variant="elevated"
-            class="rounded-lg border border-outline-variant bg-surface p-gutter-xl shadow-sm flex flex-col items-center text-center gap-gutter-lg"
+            class="w-full rounded-lg border border-outline-variant bg-surface p-gutter-xl shadow-sm flex flex-col items-center text-center gap-gutter-lg"
         >
             <div
                 class="flex h-16 w-16 items-center justify-center rounded-full border border-warning/30 bg-warning-container"
@@ -60,7 +60,8 @@
                         <span
                             class="font-label text-label-sm"
                             data-design-text-token="label-sm"
-                            >Menunggu Verifikasi Pembayaran</span
+                            >Menunggu Verifikasi <br>
+                            Pembayaran</span
                         >
                     </span>
                 </div>

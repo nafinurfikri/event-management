@@ -182,7 +182,7 @@
                                     data-component-variant="icon"
                                     type="button"
                                     aria-label="Salin instruksi pembayaran"
-                                    class="inline-flex items-center gap-1.5 rounded border border-outline-variant bg-surface px-3 py-1.5 text-on-surface-subtle transition-colors duration-state-change ease-state-change hover:bg-surface-subtle hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                    class="cursor-pointer inline-flex items-center gap-1.5 rounded border border-outline-variant bg-surface px-3 py-1.5 text-on-surface-subtle transition-colors duration-state-change ease-state-change hover:bg-surface-subtle hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                 >
                                     <span
                                         id="copy-icon"
@@ -289,7 +289,7 @@
                             type="text"
                             required
                             value="{{ old('name') }}"
-                            placeholder="Contoh: Nadya Putri Pratama"
+                            placeholder="Masukkan nama lengkap anda"
                             @error('name') aria-invalid="true" @enderror
                             class="w-full rounded border bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted transition-colors duration-state-change ease-state-change focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 {{ $errors->has('name') ? 'border-error' : 'border-outline' }}"
                         />
@@ -332,7 +332,7 @@
                                 inputmode="email"
                                 required
                                 value="{{ old('email') }}"
-                                placeholder="nadya.putri@perusahaan.id"
+                                placeholder="email@gmail.com"
                                 @error('email') aria-invalid="true" @enderror
                                 class="w-full rounded border bg-surface py-2.5 pl-10 pr-3.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted transition-colors duration-state-change ease-state-change focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 {{ $errors->has('email') ? 'border-error' : 'border-outline' }}"
                             />
@@ -531,7 +531,7 @@
                             data-component-variant="primary"
                             type="submit"
                             @if ($isFull) disabled @endif
-                            class="w-full inline-flex items-center justify-center gap-2 rounded bg-primary px-5 py-3.5 text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+                            class="cursor-pointer w-full inline-flex items-center justify-center gap-2 rounded bg-primary px-5 py-3.5 text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
                         >
                             <span
                                 class="font-label text-label-lg"

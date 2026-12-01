@@ -84,7 +84,7 @@
                             required
                             maxlength="255"
                             value="{{ old('label') }}"
-                            placeholder="Contoh: Gate A — Petugas Utama"
+                            placeholder="Masukkan label scanner"
                             class="w-full rounded border border-outline bg-surface py-2.5 pl-10 pr-3.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted transition-colors duration-state-change ease-state-change focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                         />
                     </div>
@@ -223,7 +223,7 @@
                                         <button
                                             type="submit"
                                             aria-label="Hapus {{ $link->label }}"
-                                            class="btn-delete-row inline-flex h-8 w-8 items-center justify-center rounded border border-outline-variant bg-surface text-on-surface-subtle transition-colors duration-state-change ease-state-change hover:border-error/40 hover:bg-error-container hover:text-on-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error"
+                                            class="cursor-pointer btn-delete-row inline-flex h-8 w-8 items-center justify-center rounded border border-outline-variant bg-surface text-on-surface-subtle transition-colors duration-state-change ease-state-change hover:border-error/40 hover:bg-error-container hover:text-on-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error"
                                         >
                                             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
                                         </button>
