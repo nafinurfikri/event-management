@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\RegistrationFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -57,7 +58,9 @@ class Registration extends Model
     public function latestSuccessfulCheckInLog(): HasOne
     {
         return $this->hasOne(CheckinLog::class)
-            ->where('status', 'success')
-            ->latestOfMany('scanned_at');
+            ->ofMany(
+                ['scanned_at' => 'max', 'id' => 'max'],
+                fn (Builder $query) => $query->where('status', 'success'),
+            );
     }
 }

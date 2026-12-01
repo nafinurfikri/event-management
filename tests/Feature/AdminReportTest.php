@@ -70,6 +70,29 @@ test('admin report shows attendance KPI cards and participant rows', function ()
         ->assertSee('Gate A - Utama');
 });
 
+test('admin report shows successful check-in details even after a duplicate scan', function () {
+    $successfulScanAt = now()->setTime(8, 45);
+    $duplicateScannerLink = $this->event->scannerLinks()->create([
+        'label' => 'Gate B - Duplicate',
+        'token_hash' => Str::random(40),
+    ]);
+
+    CheckinLog::query()->create([
+        'registration_id' => $this->checkedIn->id,
+        'scanner_link_id' => $duplicateScannerLink->id,
+        'raw_code' => $this->checkedIn->ticket_code,
+        'scanned_at' => $successfulScanAt->copy()->addHour(),
+        'status' => 'duplicate',
+    ]);
+
+    $this->actingAs($this->admin, 'web')
+        ->get(route('admin.reports.index', ['event_id' => $this->event->id]))
+        ->assertOk()
+        ->assertSee('Gate A - Utama')
+        ->assertSee($successfulScanAt->copy()->setTimezone('Asia/Jakarta')->format('H:i').' WIB')
+        ->assertDontSee('Gate B - Duplicate');
+});
+
 test('admin report filters participants by attendance status', function () {
     $this->actingAs($this->admin, 'web')
         ->get(route('admin.reports.index', ['event_id' => $this->event->id, 'status' => 'rejected']))
